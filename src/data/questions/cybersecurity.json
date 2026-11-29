@@ -1,0 +1,180 @@
+{
+  "trackId": "cybersecurity",
+  "trackName": "Cibersegurança",
+  "questions": [
+    {
+      "id": 1,
+      "category": "Fundamentos e segurança web",
+      "level": "Iniciante",
+      "question": "Durante a revisão de um site interno, você percebe que ele aceita login por HTTP sem criptografia. Qual medida reduz diretamente o risco de exposição das credenciais durante o trânsito?",
+      "competency": "web_security_basics",
+      "competencyLabel": "Segurança de HTTP e HTTPS",
+      "options": [
+        {
+          "text": "Redirecionar o tráfego HTTP para HTTPS e configurar TLS corretamente",
+          "score": 2,
+          "level": "Iniciante",
+          "isCorrect": true
+        },
+        {
+          "text": "Alterar a porta do serviço HTTP de 80 para 8080",
+          "score": 0
+        },
+        {
+          "text": "Ocultar o formulário de login com CSS",
+          "score": 0
+        },
+        {
+          "text": "Armazenar a senha no navegador antes de enviar",
+          "score": 0
+        }
+      ],
+      "explanation": "HTTPS protege a comunicação com TLS. O redirecionamento evita que o usuário continue enviando credenciais por uma conexão sem criptografia."
+    },
+    {
+      "id": 2,
+      "category": "Linux e administração segura",
+      "level": "Iniciante",
+      "question": "Um arquivo chamado `secrets.txt` contém uma chave de acesso e deve ser legível e editável apenas pelo proprietário. Qual permissão Linux atende a esse requisito?",
+      "competency": "linux_permissions",
+      "competencyLabel": "Permissões e controle de acesso no Linux",
+      "options": [
+        {
+          "text": "chmod 777 secrets.txt",
+          "score": 0
+        },
+        {
+          "text": "chmod 644 secrets.txt",
+          "score": 0
+        },
+        {
+          "text": "chmod 600 secrets.txt",
+          "score": 2,
+          "level": "Iniciante",
+          "isCorrect": true
+        },
+        {
+          "text": "chmod 755 secrets.txt",
+          "score": 0
+        }
+      ],
+      "explanation": "A permissão 600 concede leitura e escrita ao proprietário e remove permissões de grupo e de outros usuários."
+    },
+    {
+      "id": 3,
+      "category": "Ferramentas de reconhecimento",
+      "level": "Iniciante",
+      "question": "Em um laboratório autorizado, você precisa identificar quais serviços e versões estão disponíveis nas portas 22 e 80 de um host de teste. Qual comando Nmap é mais adequado?",
+      "competency": "network_scanning",
+      "competencyLabel": "Reconhecimento e identificação de serviços com Nmap",
+      "options": [
+        {
+          "text": "nmap -sV -p 22,80 192.0.2.10",
+          "score": 2,
+          "level": "Iniciante",
+          "isCorrect": true
+        },
+        {
+          "text": "nmap -sn 192.0.2.10",
+          "score": 0
+        },
+        {
+          "text": "nmap -O -p 443 192.0.2.10",
+          "score": 0
+        },
+        {
+          "text": "ping -p 22,80 192.0.2.10",
+          "score": 0
+        }
+      ],
+      "explanation": "A opção -sV tenta identificar os serviços e suas versões; -p restringe a verificação às portas informadas. O endereço 192.0.2.10 pertence a uma faixa reservada para documentação."
+    },
+    {
+      "id": 4,
+      "category": "Análise de tráfego",
+      "level": "Intermediário",
+      "question": "Uma estação interna está fazendo consultas DNS repetidas para domínios incomuns. No Wireshark, você quer filtrar consultas DNS originadas pelo IP 10.0.0.15. Qual filtro de exibição atende ao objetivo?",
+      "competency": "network_traffic_analysis",
+      "competencyLabel": "Análise de tráfego de rede com Wireshark",
+      "options": [
+        {
+          "text": "http && ip.dst == 10.0.0.15",
+          "score": 0
+        },
+        {
+          "text": "dns && ip.src == 10.0.0.15",
+          "score": 3,
+          "level": "Intermediário",
+          "isCorrect": true
+        },
+        {
+          "text": "tcp.port == 443 && ip.src == 10.0.0.15",
+          "score": 0
+        },
+        {
+          "text": "ip.addr == 10.0.0.15 && frame.len > 1500",
+          "score": 0
+        }
+      ],
+      "explanation": "O filtro dns seleciona pacotes DNS e ip.src restringe a captura aos pacotes cuja origem é a estação investigada."
+    },
+    {
+      "id": 5,
+      "category": "Monitoramento e SIEM",
+      "level": "Intermediário",
+      "question": "O Wazuh gera um alerta de alteração inesperada em um arquivo crítico de configuração. Qual deve ser a primeira abordagem de análise antes de classificar o evento como incidente confirmado?",
+      "competency": "siem_log_analysis",
+      "competencyLabel": "Análise de alertas e logs com SIEM",
+      "options": [
+        {
+          "text": "Apagar o alerta para evitar novas notificações",
+          "score": 0
+        },
+        {
+          "text": "Reiniciar todos os servidores imediatamente",
+          "score": 0
+        },
+        {
+          "text": "Verificar horário, usuário, processo, hash e mudança esperada, correlacionando os registros disponíveis",
+          "score": 3,
+          "level": "Intermediário",
+          "isCorrect": true
+        },
+        {
+          "text": "Desativar o monitoramento de integridade do arquivo",
+          "score": 0
+        }
+      ],
+      "explanation": "A validação contextual e a correlação de evidências ajudam a diferenciar uma alteração administrativa legítima de uma atividade suspeita."
+    },
+    {
+      "id": 6,
+      "category": "Resposta a incidentes",
+      "level": "Intermediário",
+      "question": "Um endpoint apresenta sinais de ransomware e começa a criptografar arquivos compartilhados. Qual ação inicial equilibra contenção do impacto e preservação de evidências?",
+      "competency": "incident_response",
+      "competencyLabel": "Contenção e resposta a incidentes",
+      "options": [
+        {
+          "text": "Isolar o equipamento da rede conforme o procedimento de resposta, preservar registros e acionar a equipe responsável",
+          "score": 3,
+          "level": "Intermediário",
+          "isCorrect": true
+        },
+        {
+          "text": "Apagar imediatamente todos os arquivos suspeitos e limpar os logs",
+          "score": 0
+        },
+        {
+          "text": "Conectar um HD externo para copiar os arquivos antes de qualquer análise",
+          "score": 0
+        },
+        {
+          "text": "Desligar todos os equipamentos da organização sem avaliar o escopo",
+          "score": 0
+        }
+      ],
+      "explanation": "O isolamento reduz a propagação. A preservação dos registros e o acionamento da equipe mantêm evidências úteis para investigação e recuperação controlada."
+    }
+  ]
+}

@@ -1,0 +1,534 @@
+[
+  {
+    "id": "sec-iniciante-1",
+    "trackId": "cybersecurity",
+    "trackName": "Cibersegurança",
+    "title": "Auditoria Básica de Cabeçalhos HTTP e CORS",
+    "level": "Iniciante",
+    "difficulty": "Iniciante",
+    "xpReward": 300,
+    "estimatedTime": "4-6 horas",
+    "briefing": "Analise e reforce a postura de segurança web de uma aplicação corporativa simulada através da verificação de headers de segurança essenciais.",
+    "scenario": "Uma startup de pagamentos percebeu alertas em auditorias preliminares apontando ausência de políticas restritivas de cabeçalhos e CORS mal configurado em suas APIs.",
+    "objective": "Identificar vulnerabilidades de configuração HTTP e propor correções seguras documentadas em relatório técnico.",
+    "prerequisites": [
+      "Fundamentos de HTTP/HTTPS",
+      "Conceitos básicos de requisições web",
+      "Noções de Linux/Curl"
+    ],
+    "tools": [
+      "OWASP ZAP",
+      "Burp Suite (Community)",
+      "Curl",
+      "Python / Requests"
+    ],
+    "steps": [
+      "Mapear os endpoints públicos da aplicação alvo.",
+      "Verificar a presença de headers como HSTS, CSP, X-Frame-Options e X-Content-Type-Options.",
+      "Analisar a política de CORS (`Access-Control-Allow-Origin`) em busca de wildcard excessivo (`*`).",
+      "Elaborar o relatório de mitigação com exemplos práticos de correção."
+    ],
+    "requirements": [
+      "Documentar o estado inicial (vulnerável) com prints ou logs de requisição.",
+      "Aplicar as diretrizes OWASP para cabeçalhos de segurança.",
+      "Criar um script em Python para validação automática dos headers recomendados."
+    ],
+    "deliverables": [
+      "Relatório técnico de auditoria em Markdown.",
+      "Script de verificação automatizada (`audit_headers.py`).",
+      "Guia de correção para a equipe de desenvolvimento."
+    ],
+    "evaluationCriteria": [
+      "Precisão na identificação dos headers ausentes.",
+      "Qualidade e clareza das recomendações de correção.",
+      "Funcionalidade e limpeza do script de automação."
+    ],
+    "extraChallenge": "Implementar um teste automatizado em CI/CD que falhe o build caso algum header crítico esteja ausente.",
+    "references": [
+      "OWASP Secure Headers Project",
+      "MDN Web Security Guidelines"
+    ],
+    "competencies": [
+      "web_security_basics",
+      "network_traffic_analysis"
+    ]
+  },
+  {
+    "id": "sec-iniciante-2",
+    "trackId": "cybersecurity",
+    "trackName": "Cibersegurança",
+    "title": "Análise Básica de Logs de Acesso Web com Python e Regex",
+    "level": "Iniciante",
+    "difficulty": "Iniciante",
+    "xpReward": 320,
+    "estimatedTime": "5-7 horas",
+    "briefing": "Desenvolva um script em Python para analisar logs de acesso Apache/Nginx em busca de tentativas de varredura e força bruta.",
+    "scenario": "Um servidor web corporativo apresentou picos repentinos de requisições maliciosas. A equipe precisa de um relatório automatizado para identificar IPs suspeitos.",
+    "objective": "Processar arquivos de log, extrair endereços IP com alta frequência de falhas 401/403/404 e gerar um resumo analítico.",
+    "prerequisites": [
+      "Python básico",
+      "Expressões regulares (Regex)",
+      "Manipulação de arquivos texto"
+    ],
+    "tools": [
+      "Python",
+      "Regex",
+      "Pandas",
+      "Matplotlib"
+    ],
+    "steps": [
+      "Carregar e ler o arquivo de log linha por linha.",
+      "Aplicar expressões regulares para extrair IP, timestamp, método HTTP, status code e URL.",
+      "Agrupar requisições por IP e identificar tentativas de força bruta.",
+      "Gerar um gráfico resumo dos principais IPs suspeitos."
+    ],
+    "requirements": [
+      "O script deve lidar com arquivos de log de até 100MB eficientemente.",
+      "Saída estruturada em formato CSV e resumo no console.",
+      "Tratamento de exceções para linhas corrompidas no log."
+    ],
+    "deliverables": [
+      "Código-fonte em Python (`log_analyzer.py`).",
+      "Relatório CSV gerado a partir do log de exemplo.",
+      "Documentação de uso no README."
+    ],
+    "evaluationCriteria": [
+      "Precisão das expressões regulares.",
+      "Eficiência no processamento de dados.",
+      "Clareza do relatório gerado."
+    ],
+    "extraChallenge": "Integrar a ferramenta com uma API pública de reputação de IP (como AbuseIPDB simulada).",
+    "references": [
+      "Python RegEx Documentation",
+      "Nginx Access Log Formats"
+    ],
+    "competencies": [
+      "siem_log_analysis",
+      "incident_response"
+    ]
+  },
+  {
+    "id": "sec-iniciante-3",
+    "trackId": "cybersecurity",
+    "trackName": "Cibersegurança",
+    "title": "Hardening de Servidor Linux: Configuração Segura de SSH e Firewall",
+    "level": "Iniciante",
+    "difficulty": "Iniciante",
+    "xpReward": 350,
+    "estimatedTime": "6-8 horas",
+    "briefing": "Execute um procedimento completo de endurecimento (hardening) em uma instância Linux Ubuntu simulada.",
+    "scenario": "Novos servidores em nuvem foram provisionados com configurações padrão inseguras (senhas fracas, portas expostas, root login habilitado).",
+    "objective": "Aplicar regras rigorosas de acesso SSH, configurar UFW e desativar serviços desnecessários.",
+    "prerequisites": [
+      "Comandos básicos Linux",
+      "Administração de sistemas",
+      "Conceito de chaves SSH"
+    ],
+    "tools": [
+      "Ubuntu Linux",
+      "UFW",
+      "SSH",
+      "Fail2Ban"
+    ],
+    "steps": [
+      "Desativar login root direto via SSH e autenticação por senha (forçar chaves públicas).",
+      "Alterar a porta padrão do SSH (opcional) e limitar usuários permitidos.",
+      "Configurar o firewall UFW para bloquear todas as portas de entrada exceto as essenciais (HTTP, HTTPS, SSH customizado).",
+      "Instalar e configurar o Fail2Ban para mitigar ataques de força bruta."
+    ],
+    "requirements": [
+      "Validação de que o login por senha foi efetivamente bloqueado.",
+      "Firewall ativo e testado.",
+      "Registro de auditoria do processo."
+    ],
+    "deliverables": [
+      "Script Bash automatizado de hardening (`linux_hardening.sh`).",
+      "Relatório de verificação de portas com Nmap atestando o fechamento de portas desnecessárias."
+    ],
+    "evaluationCriteria": [
+      "Eficácia das regras de firewall implementadas.",
+      "Segurança rigorosa na configuração do SSH.",
+      "Reprodutibilidade do script Bash."
+    ],
+    "extraChallenge": "Configurar notificação via webhook (Discord/Slack) para alertas do Fail2Ban.",
+    "references": [
+      "CIS Benchmark Ubuntu Linux",
+      "OWASP Server Hardening"
+    ],
+    "competencies": [
+      "linux_permissions",
+      "network_scanning"
+    ]
+  },
+  {
+    "id": "sec-iniciante-4",
+    "trackId": "cybersecurity",
+    "trackName": "Cibersegurança",
+    "title": "Auditoria de Permissões e Controle de Acesso em Ambientes Windows",
+    "level": "Iniciante",
+    "difficulty": "Iniciante",
+    "xpReward": 330,
+    "estimatedTime": "5-7 horas",
+    "briefing": "Utilize o PowerShell para auditar permissões de compartilhamento de arquivos e identificar contas com privilégios excessivos.",
+    "scenario": "Uma auditoria interna de compliance identificou pastas de rede corporativa com acesso de leitura/escrita universal indevido.",
+    "objective": "Mapear ACLs (Access Control Lists) e gerar relatórios de conformidade de privilégios.",
+    "prerequisites": [
+      "Windows Server / PowerShell básico",
+      "Conceitos de ACLs e NTFS"
+    ],
+    "tools": [
+      "PowerShell",
+      "Windows Security",
+      "ICACLS"
+    ],
+    "steps": [
+      "Escrever um script PowerShell que varre diretórios compartilhados e lê permissões NTFS.",
+      "Identificar arquivos com permissão `FullControl` para o grupo 'Everyone' ou 'Users'.",
+      "Gerar arquivo de relatório formatado em tabela.",
+      "Propor o plano de remediação aplicando o princípio do menor privilégio."
+    ],
+    "requirements": [
+      "Script funcional em ambiente PowerShell 5.1+",
+      "Relatório detalhado listando caminhos vulneráveis.",
+      "Instruções claras de remediação."
+    ],
+    "deliverables": [
+      "Script PowerShell (`audit_acls.ps1`).",
+      "Relatório de auditoria gerado em CSV."
+    ],
+    "evaluationCriteria": [
+      "Precisão na leitura de ACLs.",
+      "Robustez do script perante erros de permissão de acesso negado.",
+      "Clareza do plano de remediação."
+    ],
+    "extraChallenge": "Adicionar funcionalidade para revogar automaticamente permissões excessivas do grupo 'Everyone'.",
+    "references": [
+      "Microsoft PowerShell Documentation",
+      "NTFS Permissions Best Practices"
+    ],
+    "competencies": [
+      "linux_permissions",
+      "siem_log_analysis"
+    ]
+  },
+  {
+    "id": "sec-iniciante-5",
+    "trackId": "cybersecurity",
+    "trackName": "Cibersegurança",
+    "title": "Implementação e Teste de Políticas de Senhas e MFA",
+    "level": "Iniciante",
+    "difficulty": "Iniciante",
+    "xpReward": 310,
+    "estimatedTime": "4-6 horas",
+    "briefing": "Modele e documente políticas corporativas de senhas fortes e autenticação multifator (MFA) baseadas em padrões NIST.",
+    "scenario": "Funcionários de uma empresa utilizavam senhas fracas como '123456' e 'senha123', resultando em incidentes de invasão de contas.",
+    "objective": "Criar a política oficial de governança de identidade e credenciais da organização.",
+    "prerequisites": [
+      "Conceitos fundamentais de IAM",
+      "Diretrizes NIST SP 800-63"
+    ],
+    "tools": [
+      "Markdown",
+      "Draw.io (Fluxogramas)",
+      "Simulador de Políticas IAM"
+    ],
+    "steps": [
+      "Definir requisitos mínimos de complexidade, comprimento e rotação de senhas.",
+      "Estabelecer obrigatoriedade de MFA baseada em TOTP ou chaves FIDO2 para todos os acessos.",
+      "Criar procedimento para recuperação segura de contas.",
+      "Elaborar material de conscientização (awareness) para colaboradores."
+    ],
+    "requirements": [
+      "Alinhamento estrito com NIST SP 800-63B.",
+      "Linguagem acessível para funcionários e rigor técnica para TI.",
+      "Fluxograma visual do fluxo de autenticação."
+    ],
+    "deliverables": [
+      "Documento oficial de Política de Senhas e MFA em PDF/Markdown.",
+      "Apresentação resumida para treinamento de funcionários."
+    ],
+    "evaluationCriteria": [
+      "Rigor técnico e conformidade com padrões de mercado.",
+      "Clareza e didática na comunicação interna.",
+      "Completude dos cenários abordados."
+    ],
+    "extraChallenge": "Criar um quiz interativo de conscientização em phishing para novos colaboradores.",
+    "references": [
+      "NIST Digital Identity Guidelines SP 800-63",
+      "OWASP Authentication Guidelines"
+    ],
+    "competencies": [
+      "web_security_basics",
+      "incident_response"
+    ]
+  },
+  {
+    "id": "sec-intermediario-1",
+    "trackId": "cybersecurity",
+    "trackName": "Cibersegurança",
+    "title": "Scanner Automatizado de Segredos Expostos em Repositórios",
+    "level": "Intermediário",
+    "difficulty": "Intermediário",
+    "xpReward": 500,
+    "estimatedTime": "10-12 horas",
+    "briefing": "Construa uma ferramenta CLI capaz de escanear arquivos de projeto e histórico Git em busca de chaves de API, senhas e tokens acidentalmente versionados.",
+    "scenario": "Vazamentos de credenciais em repositórios públicos continuam sendo a principal porta de entrada para incidentes de segurança em ambientes cloud.",
+    "objective": "Desenvolver um utilitário de análise estática que previna o commit de segredos sensíveis e audite bases de código existentes.",
+    "prerequisites": [
+      "Python avançado",
+      "Expressões regulares",
+      "Git internals / GitPython",
+      "Testes com Pytest"
+    ],
+    "tools": [
+      "Python",
+      "Regex",
+      "GitPython",
+      "Pytest",
+      "GitHub Actions"
+    ],
+    "steps": [
+      "Definir expressões regulares (regex) robustas para detecção de tokens (AWS, JWT, GitHub, Private Keys).",
+      "Implementar varredura recursiva de diretórios e arquivos de configuração (.env, json, yaml).",
+      "Criar um ganho (pre-commit hook) e action de CI/CD para bloqueio automático.",
+      "Escrever testes unitários cobrindo falsos positivos."
+    ],
+    "requirements": [
+      "Detecção com taxa mínima de falsos positivos em arquivos comuns de lock e dependências.",
+      "Saída estruturada em JSON e relatório amigável no terminal.",
+      "Integração com pre-commit do Git."
+    ],
+    "deliverables": [
+      "Código-fonte modular da CLI em Python.",
+      "Testes automatizados cobrindo os cenários de detecção.",
+      "Documentação de uso e instalação no README."
+    ],
+    "evaluationCriteria": [
+      "Eficácia na detecção de padrões sensíveis.",
+      "Robustez e cobertura de testes unitários.",
+      "Facilidade de instalação e integração contínua."
+    ],
+    "extraChallenge": "Adicionar suporte a entropy scanning (análise de entropia de Shannon) para detectar strings geradas por algoritmos de hash aleatórios.",
+    "references": [
+      "OWASP Code Review Guide",
+      "GitGuardian Secrets Detection"
+    ],
+    "competencies": [
+      "web_security_basics",
+      "incident_response"
+    ]
+  },
+  {
+    "id": "sec-intermediario-2",
+    "trackId": "cybersecurity",
+    "trackName": "Cibersegurança",
+    "title": "Análise de Tráfego de Rede e Detecção de Anomalias com Wireshark e Python",
+    "level": "Intermediário",
+    "difficulty": "Intermediário",
+    "xpReward": 520,
+    "estimatedTime": "10-14 horas",
+    "briefing": "Investigue um arquivo de captura de pacotes (PCAP) contendo um ataque simulado de varredura e exfiltração de dados.",
+    "scenario": "O SOC (Security Operations Center) detectou tráfego suspeito saindo de uma estação de trabalho para um IP externo desconhecido.",
+    "objective": "Realizar análise forense de rede, isolar pacotes maliciosos e escrever um script em Python para parsear e resumir o PCAP.",
+    "prerequisites": [
+      "Protocolos TCP/IP",
+      "Wireshark",
+      "Scapy ou Pcapng em Python"
+    ],
+    "tools": [
+      "Wireshark",
+      "Python",
+      "Scapy",
+      "Tshark"
+    ],
+    "steps": [
+      "Inspecionar o arquivo PCAP no Wireshark para identificar fluxos TCP anômalos.",
+      "Isolar conexões com alto volume de transferência de dados (possível exfiltração).",
+      "Escrever um script em Python utilizando Scapy para extrair estatísticas de pacotes por IP.",
+      "Elaborar o relatório de incidente detalhando a linha do tempo do ataque."
+    ],
+    "requirements": [
+      "Identificação correta do vetor de ataque e IPs envolvidos.",
+      "Script Python funcional para automação da extração de métricas do PCAP.",
+      "Relatório executivo em formato forense."
+    ],
+    "deliverables": [
+      "Relatório de análise de tráfego de rede.",
+      "Script Python de parsing de PCAP (`pcap_inspector.py`).",
+      "Evidências em prints e dumps de pacotes."
+    ],
+    "evaluationCriteria": [
+      "Profundidade técnica na análise de protocolos de rede.",
+      "Precisão do script Python na extração de dados.",
+      "Qualidade do relatório de incidentes."
+    ],
+    "extraChallenge": "Detectar tentativas de covert channel (túnel ICMP/DNS) na captura fornecida.",
+    "references": [
+      "Practical Packet Analysis (Chris Sanders)",
+      "Scapy Documentation"
+    ],
+    "competencies": [
+      "network_traffic_analysis",
+      "network_scanning"
+    ]
+  },
+  {
+    "id": "sec-intermediario-3",
+    "trackId": "cybersecurity",
+    "trackName": "Cibersegurança",
+    "title": "Configuração de SIEM e Regras de Detecção de Ameaças no Wazuh",
+    "level": "Intermediário",
+    "difficulty": "Intermediário",
+    "xpReward": 550,
+    "estimatedTime": "12-16 horas",
+    "briefing": "Implante a plataforma Wazuh via Docker Compose, conecte um agente e crie regras customizadas de detecção para eventos suspeitos.",
+    "scenario": "A empresa precisa centralizar os logs de servidores críticos e disparar alertas imediatos sempre que múltiplos logins falharem ou arquivos de sistema forem modificados.",
+    "objective": "Configurar regras personalizadas (XML) no Wazuh para detectar alterações em arquivos protegidos (FIM) e tentativas de força bruta.",
+    "prerequisites": [
+      "Docker e Docker Compose",
+      "Conceitos de XML e Syslog",
+      "Administração Linux"
+    ],
+    "tools": [
+      "Wazuh SIEM",
+      "Docker",
+      "Syslog",
+      "Bash"
+    ],
+    "steps": [
+      "Subir o ambiente Wazuh Manager e Indexer utilizando Docker Compose.",
+      "Instalar e registrar o Wazuh Agent em um host simulado.",
+      "Configurar o módulo FIM (File Integrity Monitoring) para monitorar `/etc/passwd`.",
+      "Criar uma regra XML customizada para disparar nível de alerta 10 quando houver modificação."
+    ],
+    "requirements": [
+      "Ambiente rodando estavelmente via docker compose.",
+      "Regra customizada testada e disparando alerta no dashboard do Wazuh.",
+      "Documentação de configuração."
+    ],
+    "deliverables": [
+      "Arquivo `docker-compose.yml` customizado.",
+      "Regra XML personalizada (`custom_rules.xml`).",
+      "Print do alerta disparado no dashboard."
+    ],
+    "evaluationCriteria": [
+      "Correta sintaxe das regras XML do Wazuh.",
+      "Estabilidade da infraestrutura conteinerizada.",
+      "Eficácia na detecção do evento simulado."
+    ],
+    "extraChallenge": "Integrar os alertas do Wazuh com um canal do Telegram ou Slack via webhook.",
+    "references": [
+      "Wazuh Documentation & Rule Syntax",
+      "MITRE ATT&CK Framework"
+    ],
+    "competencies": [
+      "siem_log_analysis",
+      "incident_response"
+    ]
+  },
+  {
+    "id": "sec-intermediario-4",
+    "trackId": "cybersecurity",
+    "trackName": "Cibersegurança",
+    "title": "Auditoria de Vulnerabilidades Web e Validação com OWASP ZAP",
+    "level": "Intermediário",
+    "difficulty": "Intermediário",
+    "xpReward": 480,
+    "estimatedTime": "8-10 horas",
+    "briefing": "Execute um escaneamento automatizado e manual de vulnerabilidades em uma aplicação web vulnerável (DVWA ou Juice Shop) utilizando OWASP ZAP.",
+    "scenario": "Um novo sistema web está prestes a entrar em produção e a diretoria exigiu um relatório atestando a ausência de falhas críticas do OWASP Top 10.",
+    "objective": "Realizar varredura ativa/passiva, documentar vulnerabilidades encontradas (como XSS e SQLi) e sugerir correções de código.",
+    "prerequisites": [
+      "Conceitos de OWASP Top 10",
+      "HTTP/HTML básico",
+      "OWASP ZAP"
+    ],
+    "tools": [
+      "OWASP ZAP",
+      "OWASP Juice Shop / DVWA",
+      "Burp Suite"
+    ],
+    "steps": [
+      "Configurar o OWASP ZAP para realizar Spider (crawler) na aplicação alvo.",
+      "Executar varredura ativa (Active Scan) em ambiente autorizado.",
+      "Analisar falsos positivos e validar vulnerabilidades reais (ex: Cross-Site Scripting refletido).",
+      "Elaborar o relatório de vulnerabilidades com classificação de risco (CVSS)."
+    ],
+    "requirements": [
+      "Relatório completo exportado pelo ZAP estruturado em severidade (Critical, High, Medium, Low).",
+      "Proposta de correção para pelo menos duas vulnerabilidades encontradas."
+    ],
+    "deliverables": [
+      "Relatório técnico de pentest em PDF/Markdown.",
+      "Evidências de exploração controlada (PoC)."
+    ],
+    "evaluationCriteria": [
+      "Rigor na distinção entre falsos positivos e vulnerabilidades reais.",
+      "Qualidade das recomendações de remediação.",
+      "Clareza e organização do relatório."
+    ],
+    "extraChallenge": "Automatizar o scan do ZAP via linha de comando (ZAP CLI / Docker) em uma pipeline de CI.",
+    "references": [
+      "OWASP Top 10",
+      "OWASP ZAP User Guide"
+    ],
+    "competencies": [
+      "web_security_basics",
+      "network_scanning"
+    ]
+  },
+  {
+    "id": "sec-intermediario-5",
+    "trackId": "cybersecurity",
+    "trackName": "Cibersegurança",
+    "title": "Resposta a Incidentes: Análise Forense de Malware e Isolamento de Host",
+    "level": "Intermediário",
+    "difficulty": "Intermediário",
+    "xpReward": 560,
+    "estimatedTime": "12-15 horas",
+    "briefing": "Conduza o processo de contenção, erradicação e análise forense de um host comprometido por um script malicioso simulado.",
+    "scenario": "Um alarme crítico indicou execução de binário desconhecido em um servidor de banco de dados. O analista deve conter o ataque e analisar o artefato.",
+    "objective": "Isolar o host da rede, coletar evidências voláteis e estáticas, e documentar o vetor de intrusão.",
+    "prerequisites": [
+      "Fundamentos de Forense Digital",
+      "Processos Linux/Windows",
+      "Análise estática básica"
+    ],
+    "tools": [
+      "Volatility / Linux Memory Extractor",
+      "YARA Rules",
+      "VirusTotal / Sandbox (análise estática)",
+      "Bash/PowerShell"
+    ],
+    "steps": [
+      "Executar o procedimento de isolamento de rede (network quarantine) do host afetado.",
+      "Coletar lista de processos em execução, conexões de rede ativas e logs de sistema.",
+      "Escrever uma regra YARA simples para identificar o binário malicioso em outros diretórios.",
+      "Redigir o relatório de pós-incidente (Post-Mortem)."
+    ],
+    "requirements": [
+      "Linha do tempo precisa do incidente.",
+      "Regra YARA funcional testada com sucesso.",
+      "Relatório Post-Mortem estruturado."
+    ],
+    "deliverables": [
+      "Relatório de Investigação de Incidente (Post-Mortem).",
+      "Regra YARA criada para detecção do artefato.",
+      "Dump de evidências coletadas."
+    ],
+    "evaluationCriteria": [
+      "Seguimento correto do framework de Resposta a Incidentes (NIST / SANS).",
+      "Eficácia da regra YARA.",
+      "Qualidade e clareza da documentação forense."
+    ],
+    "extraChallenge": "Criar um playbook automatizado em Python para coleta rápida de triagem (Triage Script).",
+    "references": [
+      "SANS Incident Handler's Handbook",
+      "YARA Documentation"
+    ],
+    "competencies": [
+      "incident_response",
+      "siem_log_analysis"
+    ]
+  }
+]

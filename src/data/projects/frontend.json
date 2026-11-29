@@ -1,0 +1,543 @@
+[
+  {
+    "id": "fe-iniciante-1",
+    "trackId": "frontend",
+    "trackName": "Front-end",
+    "title": "Landing Page Responsiva com Design System Acessível",
+    "level": "Iniciante",
+    "difficulty": "Iniciante",
+    "xpReward": 250,
+    "estimatedTime": "4-6 horas",
+    "briefing": "Desenvolva uma página de apresentação moderna em React + Tailwind CSS com foco em acessibilidade (WCAG AA), tipografia fluida e responsividade impecável.",
+    "scenario": "A nova linha de produtos da Focus Tech precisa de uma vitrine digital de alto impacto visual que carregue instantaneamente em dispositivos móveis.",
+    "objective": "Construir componentes reutilizáveis e semânticos com navegação por teclado e contraste validado.",
+    "prerequisites": [
+      "HTML semântico",
+      "CSS Flexbox e Grid",
+      "JavaScript / ES6",
+      "Conceitos básicos de React"
+    ],
+    "tools": [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Vite",
+      "Lucide Icons"
+    ],
+    "steps": [
+      "Configurar o projeto com React, Vite e Tailwind CSS.",
+      "Estruturar os componentes de seção (Hero, Recursos, Depoimentos, CTA).",
+      "Garantir contraste de cores adequado e suporte a leitores de tela (atributos ARIA).",
+      "Validar responsividade em múltiplos breakpoints (mobile, tablet, desktop)."
+    ],
+    "requirements": [
+      "Código estruturado em componentes limpos e reutilizáveis.",
+      "Navegação completa por teclado com indicador de foco visível.",
+      "Zero erros em linter (ESLint) e build de produção otimizado."
+    ],
+    "deliverables": [
+      "Repositório no GitHub com o código-fonte.",
+      "Deploy funcional demonstrado via Vercel ou Netlify.",
+      "README com instruções de execução local."
+    ],
+    "evaluationCriteria": [
+      "Fidelidade visual e polimento de UI/UX.",
+      "Qualidade semântica do HTML e acessibilidade.",
+      "Fluidez da responsividade em diferentes telas."
+    ],
+    "extraChallenge": "Adicionar suporte a Modo Escuro (Dark/Light mode) alternável via botão com persistência em localStorage.",
+    "references": [
+      "Tailwind CSS Documentation",
+      "WCAG 2.1 Guidelines"
+    ],
+    "competencies": [
+      "html_semantics",
+      "css_responsive",
+      "web_accessibility"
+    ]
+  },
+  {
+    "id": "fe-iniciante-2",
+    "trackId": "frontend",
+    "trackName": "Front-end",
+    "title": "Aplicativo de Lista de Tarefas Interativo (Todo App) com TypeScript",
+    "level": "Iniciante",
+    "difficulty": "Iniciante",
+    "xpReward": 260,
+    "estimatedTime": "4-6 horas",
+    "briefing": "Construa uma aplicação robusta de gerenciamento de tarefas com recursos de filtragem, persistência local e tipagem estrita.",
+    "scenario": "Usuários precisam organizar suas demandas diárias em um aplicativo web rápido que salve automaticamente o progresso no navegador.",
+    "objective": "Implementar operações CRUD completas no estado local do React utilizando TypeScript.",
+    "prerequisites": [
+      "TypeScript básico",
+      "Manipulação de arrays em JS",
+      "React useState & useEffect"
+    ],
+    "tools": [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Vite",
+      "LocalStorage API"
+    ],
+    "steps": [
+      "Criar tipos e interfaces TypeScript para representar a entidade Tarefa (Todo).",
+      "Implementar estados para adicionar, concluir, editar e remover tarefas.",
+      "Adicionar filtros por status (Todas, Pendentes, Concluídas).",
+      "Persistir os dados no LocalStorage do navegador."
+    ],
+    "requirements": [
+      "Tipagem estrita sem uso de `any`.",
+      "Interface responsiva e intuitiva.",
+      "Tratamento para evitar adição de tarefas em branco."
+    ],
+    "deliverables": [
+      "Repositório no GitHub com código documentado.",
+      "Link de deploy funcional."
+    ],
+    "evaluationCriteria": [
+      "Qualidade da tipagem em TypeScript.",
+      "Imutabilidade do estado no React.",
+      "Usabilidade e experiência do usuário."
+    ],
+    "extraChallenge": "Adicionar funcionalidade de arrastar e soltar (Drag and Drop) para reordenar tarefas.",
+    "references": [
+      "TypeScript Handbook",
+      "React Hooks Documentation"
+    ],
+    "competencies": [
+      "react_state",
+      "html_semantics"
+    ]
+  },
+  {
+    "id": "fe-iniciante-3",
+    "trackId": "frontend",
+    "trackName": "Front-end",
+    "title": "Catálogo de Produtos com Consumo de API REST e Filtros de Busca",
+    "level": "Iniciante",
+    "difficulty": "Iniciante",
+    "xpReward": 280,
+    "estimatedTime": "5-7 horas",
+    "briefing": "Desenvolva uma vitrine de produtos que consome dados de uma API pública, oferecendo busca em tempo real e paginação.",
+    "scenario": "Um e-commerce simulado precisa listar produtos dinamicamente com opções de busca por nome e filtro por categorias.",
+    "objective": "Realizar requisições assíncronas (fetch/axios), tratar estados de carregamento e implementar filtros reativos.",
+    "prerequisites": [
+      "Promises e Fetch API",
+      "Async/Await em JavaScript",
+      "React State & Effects"
+    ],
+    "tools": [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Fake Store API"
+    ],
+    "steps": [
+      "Consumir a API de produtos utilizando `fetch` com `useEffect`.",
+      "Exibir indicador de carregamento (skeleton loader) enquanto os dados são obtidos.",
+      "Criar barra de pesquisa reativa que filtra produtos pelo título.",
+      "Implementar cartões de produtos responsivos."
+    ],
+    "requirements": [
+      "Tratamento robusto de erros de rede.",
+      "Estados de loading e empty state elegantes.",
+      "Layout totalmente adaptável."
+    ],
+    "deliverables": [
+      "Código-fonte no GitHub.",
+      "Deploy online funcional."
+    ],
+    "evaluationCriteria": [
+      "Tratamento correto de assincronicidade.",
+      "Limpeza e legibilidade do código.",
+      "Polimento visual da interface."
+    ],
+    "extraChallenge": "Implementar funcionalidade de carrinho de compras com cálculo automático de subtotal.",
+    "references": [
+      "MDN Using Fetch",
+      "React Async Best Practices"
+    ],
+    "competencies": [
+      "api_integration",
+      "react_state"
+    ]
+  },
+  {
+    "id": "fe-iniciante-4",
+    "trackId": "frontend",
+    "trackName": "Front-end",
+    "title": "Calculadora Financeira Interativa com Validação de Formulários",
+    "level": "Iniciante",
+    "difficulty": "Iniciante",
+    "xpReward": 270,
+    "estimatedTime": "4-6 horas",
+    "briefing": "Crie uma ferramenta de cálculo de juros compostos e planejamento de investimentos com validação de entrada de dados e gráficos visuais simples.",
+    "scenario": "Investidores iniciantes buscam uma calculadora web intuitiva para simular o crescimento de aportes ao longo dos anos.",
+    "objective": "Validar formulários com múltiplos inputs numéricos e calcular projeções financeiras dinâmicas.",
+    "prerequisites": [
+      "Matemática financeira básica",
+      "Eventos de formulário em React",
+      "Formatação de moeda (Intl)"
+    ],
+    "tools": [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Lucide Icons"
+    ],
+    "steps": [
+      "Construir formulário com campos para valor inicial, aporte mensal, taxa de juros e prazo.",
+      "Validar que os valores inseridos sejam estritamente numéricos e positivos.",
+      "Calcular o montante acumulado mês a mês.",
+      "Exibir os resultados formatados em moeda BRL."
+    ],
+    "requirements": [
+      "Mensagens de erro claras para entradas inválidas.",
+      "Atualização instantânea dos cálculos a cada alteração nos inputs.",
+      "Design responsivo."
+    ],
+    "deliverables": [
+      "Repositório GitHub.",
+      "Deploy funcional."
+    ],
+    "evaluationCriteria": [
+      "Exatidão dos cálculos matemáticos.",
+      "Validação robusta de formulários.",
+      "Experiência do usuário (UX)."
+    ],
+    "extraChallenge": "Gerar uma tabela detalhada com o extrato ano a ano do investimento.",
+    "references": [
+      "JavaScript Intl.NumberFormat",
+      "React Form Handling"
+    ],
+    "competencies": [
+      "react_state",
+      "web_accessibility"
+    ]
+  },
+  {
+    "id": "fe-iniciante-5",
+    "trackId": "frontend",
+    "trackName": "Front-end",
+    "title": "Clima Tempo: Aplicativo de Consulta Meteorológica por Cidade",
+    "level": "Iniciante",
+    "difficulty": "Iniciante",
+    "xpReward": 290,
+    "estimatedTime": "5-7 horas",
+    "briefing": "Desenvolva um aplicativo de previsão do tempo integrado a uma API meteorológica, permitindo buscar condições climáticas atuais de qualquer cidade.",
+    "scenario": "Usuários querem checar rapidamente temperatura, umidade e ventos de suas cidades antes de sair de casa.",
+    "objective": "Integrar API externa de clima, tratar erros de busca de cidades inexistentes e exibir ícones dinâmicos.",
+    "prerequisites": [
+      "Consumo de APIs REST",
+      "Tratamento de erros HTTP",
+      "Manipulação de objetos JSON"
+    ],
+    "tools": [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "OpenWeather API (ou simulada)"
+    ],
+    "steps": [
+      "Criar barra de busca de cidades.",
+      "Realizar requisição à API meteorológica ao submeter o formulário.",
+      "Tratar o caso em que a cidade não é encontrada (exibindo mensagem amigável).",
+      "Renderizar temperatura, sensação térmica, umidade e condições com ícones ilustrativos."
+    ],
+    "requirements": [
+      "Tratamento de status 404 da API.",
+      "Interface agradável com gradientes e cartões translúcidos.",
+      "Responsividade mobile."
+    ],
+    "deliverables": [
+      "Código-fonte no GitHub.",
+      "Deploy online."
+    ],
+    "evaluationCriteria": [
+      "Tratamento de erros assíncronos.",
+      "Organização de componentes.",
+      "Qualidade visual."
+    ],
+    "extraChallenge": "Adicionar funcionalidade de salvar cidades favoritas no navegador.",
+    "references": [
+      "OpenWeather API Docs",
+      "Tailwind Gradients Guide"
+    ],
+    "competencies": [
+      "api_integration",
+      "css_responsive"
+    ]
+  },
+  {
+    "id": "fe-intermediario-1",
+    "trackId": "frontend",
+    "trackName": "Front-end",
+    "title": "Dashboard Analítico em Tempo Real com Gráficos Interativos",
+    "level": "Intermediário",
+    "difficulty": "Intermediário",
+    "xpReward": 450,
+    "estimatedTime": "10-14 horas",
+    "briefing": "Construa um painel administrativo rico em dados com gráficos dinâmicos, filtros combinados, paginação e gerenciamento de estado avançado.",
+    "scenario": "Gestores de produto precisam de um painel centralizado para monitorar métricas de conversão, tráfego e performance de campanhas.",
+    "objective": "Implementar visualizações de dados performáticas e experiência de usuário fluida com React e Tailwind.",
+    "prerequisites": [
+      "React avançado",
+      "Gerenciamento de estado complexo",
+      "Bibliotecas de gráficos (Recharts)",
+      "TypeScript interfaces"
+    ],
+    "tools": [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Recharts",
+      "Vite"
+    ],
+    "steps": [
+      "Projetar o layout do dashboard com sidebar expansível e cartões de KPI.",
+      "Integrar biblioteca de gráficos para renderização de séries temporais e distribuição.",
+      "Implementar filtros globais por período, categoria e status.",
+      "Otimizar renderização e estados para grandes volumes de dados simulados."
+    ],
+    "requirements": [
+      "Filtros dinâmicos que atualizam instantaneamente os gráficos.",
+      "Tratamento de estados de carregamento (skeleton loaders) e estados vazios.",
+      "Design totalmente responsivo adaptado para visualização executiva."
+    ],
+    "deliverables": [
+      "Código-fonte completo e modularizado.",
+      "Demonstração online hospedada.",
+      "Documentação técnica detalhando a arquitetura de componentes."
+    ],
+    "evaluationCriteria": [
+      "Organização e legibilidade do código TypeScript.",
+      "Interatividade e robustez dos filtros e gráficos.",
+      "Tratamento adequado de estados assíncronos e vazios."
+    ],
+    "extraChallenge": "Adicionar funcionalidade de exportação de dados do dashboard em formato CSV ou PDF.",
+    "references": [
+      "Recharts Documentation",
+      "React State Management Best Practices"
+    ],
+    "competencies": [
+      "react_performance",
+      "api_integration"
+    ]
+  },
+  {
+    "id": "fe-intermediario-2",
+    "trackId": "frontend",
+    "trackName": "Front-end",
+    "title": "Plataforma de E-commerce com Carrinho, Checkout e Filtros Avançados",
+    "level": "Intermediário",
+    "difficulty": "Intermediário",
+    "xpReward": 480,
+    "estimatedTime": "12-16 horas",
+    "briefing": "Desenvolva uma loja virtual completa com gerenciamento de carrinho persistente, múltiplos filtros de preço/categoria e fluxo de checkout simulado.",
+    "scenario": "Uma marca de vestuário deseja expandir suas vendas online através de um storefront moderno, rápido e altamente conversivo.",
+    "objective": "Gerenciar estado global de carrinho de compras, múltiplos critérios de filtragem simultâneos e validação de etapas de compra.",
+    "prerequisites": [
+      "React Context API ou Zustand",
+      "Filtros avançados em arrays",
+      "Validação de formulários"
+    ],
+    "tools": [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Zustand / Context",
+      "Lucide Icons"
+    ],
+    "steps": [
+      "Modelar o estado global do carrinho (adicionar, remover, incrementar quantidade).",
+      "Implementar barra lateral (drawer) de carrinho deslizante.",
+      "Desenvolver painel de filtros combinados (categoria, faixa de preço, ordenação por preço/avaliação).",
+      "Criar fluxo de checkout em etapas (Endereço, Pagamento, Confirmação)."
+    ],
+    "requirements": [
+      "Persistência do carrinho em LocalStorage.",
+      "Filtros combinados sem lentidão na UI.",
+      "Validação estrita no formulário de checkout."
+    ],
+    "deliverables": [
+      "Repositório GitHub com arquitetura modular.",
+      "Deploy online funcional na Vercel."
+    ],
+    "evaluationCriteria": [
+      "Arquitetura de gerenciamento de estado.",
+      "Fluidez e usabilidade do carrinho e checkout.",
+      "Qualidade da tipagem TypeScript."
+    ],
+    "extraChallenge": "Aplicar cupom de desconto dinâmico com cálculo de frete por região.",
+    "references": [
+      "Zustand State Management",
+      "E-commerce UX Best Practices"
+    ],
+    "competencies": [
+      "react_state",
+      "api_integration"
+    ]
+  },
+  {
+    "id": "fe-intermediario-3",
+    "trackId": "frontend",
+    "trackName": "Front-end",
+    "title": "Kanban Board Estilo Trello com Drag and Drop e Gerenciamento de Tarefas",
+    "level": "Intermediário",
+    "difficulty": "Intermediário",
+    "xpReward": 470,
+    "estimatedTime": "10-14 horas",
+    "briefing": "Construa um quadro Kanban interativo com colunas customizáveis, cartões móveis (Drag and Drop) e modal de detalhes.",
+    "scenario": "Equipes ágeis precisam de um quadro visual de gerenciamento de projetos para acompanhar o fluxo de tarefas (To Do, In Progress, Done).",
+    "objective": "Implementar interações complexas de arrastar e soltar elementos na interface web com React.",
+    "prerequisites": [
+      "Manipulação avançada de estado em arrays",
+      "Bibliotecas de Drag and Drop (dnd-kit ou HTML5 Drag API)",
+      "TypeScript"
+    ],
+    "tools": [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "@dnd-kit / react-beautiful-dnd",
+      "Vite"
+    ],
+    "steps": [
+      "Criar estrutura de dados para quadros, colunas e cartões.",
+      "Implementar funcionalidade de arrastar cartões entre diferentes colunas.",
+      "Adicionar modal para criar, editar e excluir cartões com etiquetas de prioridade.",
+      "Persistir o estado do Kanban no LocalStorage."
+    ],
+    "requirements": [
+      "Fluidez na animação de arrastar e soltar.",
+      "Atualização imediata e segura do estado imutável.",
+      "Design moderno inspirado em ferramentas profissionais."
+    ],
+    "deliverables": [
+      "Código-fonte completo no GitHub.",
+      "Demonstração online hospedada."
+    ],
+    "evaluationCriteria": [
+      "Complexidade e robustez da manipulação de estado.",
+      "Qualidade da biblioteca de drag and drop escolhida.",
+      "Polimento estético e responsividade."
+    ],
+    "extraChallenge": "Adicionar suporte a múltiplos quadros (boards) salvos no navegador.",
+    "references": [
+      "dnd-kit Documentation",
+      "React State Immutability Guide"
+    ],
+    "competencies": [
+      "react_state",
+      "react_performance"
+    ]
+  },
+  {
+    "id": "fe-intermediario-4",
+    "trackId": "frontend",
+    "trackName": "Front-end",
+    "title": "Portal de Notícias com Paginação, Busca Avançada e Modo Leitor",
+    "level": "Intermediário",
+    "difficulty": "Intermediário",
+    "xpReward": 460,
+    "estimatedTime": "10-12 horas",
+    "briefing": "Desenvolva um portal de notícias agregadas com paginação infinita ou por páginas, busca indexada e um 'modo leitor' customizável (fonte, tamanho e contraste).",
+    "scenario": "Leitores ávidos buscam um portal de artigos de tecnologia limpo, sem distrações e com alta acessibilidade.",
+    "objective": "Gerenciar paginação de dados remotos, rotas/tabs e preferências de acessibilidade do usuário.",
+    "prerequisites": [
+      "Paginação de APIs",
+      "Gerenciamento de preferências de usuário",
+      "Acessibilidade avançada"
+    ],
+    "tools": [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "News API / JSON Server"
+    ],
+    "steps": [
+      "Construir layout de grade editorial com destaque para a notícia principal.",
+      "Implementar paginação ou rolagem infinita (infinite scroll).",
+      "Criar barra de preferências onde o usuário altera tamanho de fonte e tema de leitura.",
+      "Desenvolver página de leitura detalhada do artigo com barra de progresso de leitura."
+    ],
+    "requirements": [
+      "Customizações do modo leitor persistidas na sessão.",
+      "Barra de progresso de leitura funcional baseada no scroll.",
+      "Design totalmente responsivo."
+    ],
+    "deliverables": [
+      "Repositório GitHub com código limpo.",
+      "Deploy online."
+    ],
+    "evaluationCriteria": [
+      "Acessibilidade e usabilidade do modo leitor.",
+      "Performance no carregamento de listas.",
+      "Qualidade estrutural do código."
+    ],
+    "extraChallenge": "Adicionar recurso de conversão de texto em áudio (Text-to-Speech nativo do navegador).",
+    "references": [
+      "Web Speech API MDN",
+      "Responsive Typography with Tailwind"
+    ],
+    "competencies": [
+      "api_integration",
+      "web_accessibility"
+    ]
+  },
+  {
+    "id": "fe-intermediario-5",
+    "trackId": "frontend",
+    "trackName": "Front-end",
+    "title": "Clone Interativo de Aplicativo de Música / Player de Áudio Web",
+    "level": "Intermediário",
+    "difficulty": "Intermediário",
+    "xpReward": 490,
+    "estimatedTime": "12-15 horas",
+    "briefing": "Construa uma interface de player de música web com barra de progresso interativa, controle de volume, playlist e manipulação da HTML5 Audio API.",
+    "scenario": "Plataformas de streaming de áudio exigem players web fluidos que funcionem em segundo plano e respondam instantaneamente aos comandos do usuário.",
+    "objective": "Controlar elementos de áudio HTML5 em sincronia com o estado visual da interface React.",
+    "prerequisites": [
+      "HTML5 Audio API",
+      "React useEffect & useRef",
+      "Gestão de playlists"
+    ],
+    "tools": [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "HTML5 Audio API",
+      "Lucide Icons"
+    ],
+    "steps": [
+      "Criar interface de player com capa do álbum, título, artista e controles (play, pause, skip, repeat).",
+      "Utilizar `useRef` para instanciar e controlar o elemento de áudio HTML5.",
+      "Sincronizar a barra de progresso e o tempo decorrido com o evento `timeupdate` do áudio.",
+      "Implementar lista de reprodução (playlist) com seleção de faixas."
+    ],
+    "requirements": [
+      "Controle preciso de reprodução sem travamentos na UI.",
+      "Barra de progresso interativa que permite avançar ou retroceder a música clicando em qualquer ponto.",
+      "Gerenciamento correto de limpeza (cleanup) do player."
+    ],
+    "deliverables": [
+      "Código-fonte completo no GitHub.",
+      "Demonstração online hospedada."
+    ],
+    "evaluationCriteria": [
+      "Uso correto de `useRef` e ciclo de vida do React.",
+      "Sincronização suave entre áudio e interface.",
+      "Polimento de UI/UX estilo player profissional."
+    ],
+    "extraChallenge": "Implementar efeitos de equalizador visual simulado com animações CSS.",
+    "references": [
+      "HTML5 Audio API MDN",
+      "React useRef Best Practices"
+    ],
+    "competencies": [
+      "react_performance",
+      "web_accessibility"
+    ]
+  }
+]

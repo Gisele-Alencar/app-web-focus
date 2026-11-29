@@ -1,0 +1,180 @@
+{
+  "trackId": "dados",
+  "trackName": "Dados",
+  "questions": [
+    {
+      "id": 1,
+      "category": "Qualidade e preparação de dados",
+      "level": "Iniciante",
+      "question": "Você recebe uma planilha de vendas com valores ausentes na coluna quantidade. Antes de substituir ou excluir esses registros, qual é a primeira análise mais adequada?",
+      "competency": "data_quality_cleaning",
+      "competencyLabel": "Qualidade, limpeza e preparação de dados",
+      "options": [
+        {
+          "text": "Investigar a quantidade, o padrão e o contexto dos valores ausentes para decidir o tratamento",
+          "score": 2,
+          "level": "Iniciante",
+          "isCorrect": true
+        },
+        {
+          "text": "Substituir todos os valores ausentes por zero sem verificar o significado",
+          "score": 0
+        },
+        {
+          "text": "Excluir automaticamente todas as linhas incompletas",
+          "score": 0
+        },
+        {
+          "text": "Duplicar as linhas para manter o tamanho original da base",
+          "score": 0
+        }
+      ],
+      "explanation": "A ausência pode ter significados diferentes. É necessário avaliar frequência e contexto antes de escolher imputação, exclusão ou outra estratégia."
+    },
+    {
+      "id": 2,
+      "category": "SQL analítico",
+      "level": "Iniciante",
+      "question": "Uma tabela vendas possui as colunas categoria e valor. Você precisa obter o faturamento total de cada categoria. Qual consulta atende ao objetivo?",
+      "competency": "sql_aggregation",
+      "competencyLabel": "Consultas SQL e agregações",
+      "options": [
+        {
+          "text": "SELECT categoria, SUM(valor) FROM vendas GROUP BY categoria;",
+          "score": 2,
+          "level": "Iniciante",
+          "isCorrect": true
+        },
+        {
+          "text": "SELECT categoria, valor FROM vendas ORDER BY valor;",
+          "score": 0
+        },
+        {
+          "text": "SELECT COUNT(categoria), valor FROM vendas;",
+          "score": 0
+        },
+        {
+          "text": "DELETE FROM vendas GROUP BY categoria;",
+          "score": 0
+        }
+      ],
+      "explanation": "SUM agrega os valores e GROUP BY calcula o total separadamente para cada categoria."
+    },
+    {
+      "id": 3,
+      "category": "Python e Pandas",
+      "level": "Iniciante",
+      "question": "Em Pandas, você quer calcular a soma da coluna vendas para cada região de um DataFrame chamado df. Qual expressão realiza essa agregação?",
+      "competency": "pandas_groupby",
+      "competencyLabel": "Agrupamento e agregação com Pandas",
+      "options": [
+        {
+          "text": "df.groupby('regiao')['vendas'].sum()",
+          "score": 2,
+          "level": "Iniciante",
+          "isCorrect": true
+        },
+        {
+          "text": "df.sort_values('regiao')['vendas']",
+          "score": 0
+        },
+        {
+          "text": "df.dropna(subset=['regiao'])['vendas']",
+          "score": 0
+        },
+        {
+          "text": "df['regiao'].unique().sum()",
+          "score": 0
+        }
+      ],
+      "explanation": "groupby('regiao') agrupa as linhas por região, seleciona a coluna vendas e sum() calcula o total de cada grupo."
+    },
+    {
+      "id": 4,
+      "category": "Estatística aplicada",
+      "level": "Intermediário",
+      "question": "Uma distribuição de salários possui poucos valores extremamente altos. Qual medida tende a representar melhor o centro da distribuição sem ser tão influenciada por esses valores extremos?",
+      "competency": "statistics_outliers",
+      "competencyLabel": "Estatística descritiva e valores atípicos",
+      "options": [
+        {
+          "text": "Média aritmética",
+          "score": 0
+        },
+        {
+          "text": "Mediana",
+          "score": 3,
+          "level": "Intermediário",
+          "isCorrect": true
+        },
+        {
+          "text": "Amplitude total",
+          "score": 0
+        },
+        {
+          "text": "Variância",
+          "score": 0
+        }
+      ],
+      "explanation": "A mediana é baseada na posição central dos valores ordenados e costuma ser mais robusta a observações extremas do que a média."
+    },
+    {
+      "id": 5,
+      "category": "Visualização de dados",
+      "level": "Intermediário",
+      "question": "Uma equipe quer acompanhar como o faturamento varia mês a mês ao longo de dois anos. Qual visualização facilita a leitura da tendência temporal?",
+      "competency": "data_visualization",
+      "competencyLabel": "Visualização e interpretação de dados",
+      "options": [
+        {
+          "text": "Gráfico de linhas com os meses em ordem cronológica",
+          "score": 3,
+          "level": "Intermediário",
+          "isCorrect": true
+        },
+        {
+          "text": "Gráfico de pizza com uma fatia para cada mês",
+          "score": 0
+        },
+        {
+          "text": "Nuvem de palavras com os nomes dos meses",
+          "score": 0
+        },
+        {
+          "text": "Tabela sem ordenação temporal",
+          "score": 0
+        }
+      ],
+      "explanation": "O gráfico de linhas evidencia a evolução e as tendências ao longo do tempo, desde que os pontos estejam em ordem cronológica."
+    },
+    {
+      "id": 6,
+      "category": "Análise e métricas",
+      "level": "Intermediário",
+      "question": "Um modelo identifica clientes que podem cancelar um serviço. Apenas 5% dos clientes realmente cancelam. Por que a acurácia isolada pode ser enganosa?",
+      "competency": "data_imbalance_metrics",
+      "competencyLabel": "Métricas e dados desbalanceados",
+      "options": [
+        {
+          "text": "Um modelo que prevê sempre 'não vai cancelar' pode atingir 95% de acurácia e ainda falhar em identificar os cancelamentos",
+          "score": 3,
+          "level": "Intermediário",
+          "isCorrect": true
+        },
+        {
+          "text": "Acurácia mede exclusivamente a quantidade de variáveis do conjunto de dados",
+          "score": 0
+        },
+        {
+          "text": "Acurácia sempre atribui peso maior à classe minoritária",
+          "score": 0
+        },
+        {
+          "text": "Acurácia não pode ser calculada em problemas de classificação",
+          "score": 0
+        }
+      ],
+      "explanation": "Em bases desbalanceadas, prever sempre a classe majoritária pode produzir alta acurácia. É importante avaliar também precisão, recall, F1 e a matriz de confusão."
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "trackId": "backend",
+  "trackName": "Back-end",
+  "questions": [
+    {
+      "id": 1,
+      "category": "Modelagem de bancos relacionais",
+      "level": "Iniciante",
+      "question": "Em um banco relacional, cada pedido pertence a um usuário. Qual modelagem representa corretamente essa relação sem duplicar os dados do usuário em cada pedido?",
+      "competency": "relational_modeling",
+      "competencyLabel": "Modelagem relacional e relacionamentos",
+      "options": [
+        {
+          "text": "Adicionar user_id em pedidos como chave estrangeira que referencia usuarios.id",
+          "score": 2,
+          "level": "Iniciante",
+          "isCorrect": true
+        },
+        {
+          "text": "Copiar nome, e-mail e senha do usuário para cada linha de pedidos",
+          "score": 0
+        },
+        {
+          "text": "Armazenar todos os pedidos em uma única coluna de texto em usuarios",
+          "score": 0
+        },
+        {
+          "text": "Criar uma tabela de pedidos sem identificador nem relacionamento",
+          "score": 0
+        }
+      ],
+      "explanation": "A chave estrangeira mantém a relação entre pedidos e usuários e ajuda o banco a preservar a integridade referencial."
+    },
+    {
+      "id": 2,
+      "category": "SQL e operações CRUD",
+      "level": "Iniciante",
+      "question": "Em SQLite, você precisa cadastrar um produto com nome e preço em uma tabela products. Qual consulta realiza a inserção usando parâmetros, evitando concatenar diretamente os valores recebidos?",
+      "competency": "sql_crud",
+      "competencyLabel": "SQL e operações CRUD",
+      "options": [
+        {
+          "text": "SELECT name, price FROM products WHERE name = ?",
+          "score": 0
+        },
+        {
+          "text": "INSERT INTO products (name, price) VALUES (?, ?)",
+          "score": 2,
+          "level": "Iniciante",
+          "isCorrect": true
+        },
+        {
+          "text": "UPDATE products SET name = ?, price = ?",
+          "score": 0
+        },
+        {
+          "text": "DELETE FROM products WHERE name = ?",
+          "score": 0
+        }
+      ],
+      "explanation": "INSERT cria um novo registro. Parâmetros vinculados separam os dados da instrução SQL e ajudam a prevenir SQL injection."
+    },
+    {
+      "id": 3,
+      "category": "Consultas e relacionamentos SQL",
+      "level": "Iniciante",
+      "question": "Uma consulta deve listar todos os clientes, inclusive aqueles que ainda não fizeram pedidos. Qual tipo de JOIN preserva todos os registros da tabela clientes?",
+      "competency": "sql_joins",
+      "competencyLabel": "Consultas SQL e junções entre tabelas",
+      "options": [
+        {
+          "text": "INNER JOIN",
+          "score": 0
+        },
+        {
+          "text": "CROSS JOIN",
+          "score": 0
+        },
+        {
+          "text": "LEFT JOIN, mantendo clientes sem correspondência na tabela pedidos",
+          "score": 2,
+          "level": "Iniciante",
+          "isCorrect": true
+        },
+        {
+          "text": "SELF JOIN obrigatório",
+          "score": 0
+        }
+      ],
+      "explanation": "LEFT JOIN mantém todas as linhas da tabela à esquerda (clientes) e preenche com NULL as colunas da tabela à direita quando não há correspondência."
+    },
+    {
+      "id": 4,
+      "category": "Transações e integridade",
+      "level": "Intermediário",
+      "question": "Durante uma transferência bancária simulada, o débito da conta de origem é concluído, mas o crédito na conta de destino falha. Como a operação deve ser tratada?",
+      "competency": "database_transactions",
+      "competencyLabel": "Transações e integridade de dados",
+      "options": [
+        {
+          "text": "Manter o débito e registrar o erro apenas em um arquivo de texto",
+          "score": 0
+        },
+        {
+          "text": "Executar rollback para desfazer o débito e manter a operação atômica",
+          "score": 3,
+          "level": "Intermediário",
+          "isCorrect": true
+        },
+        {
+          "text": "Repetir o débito até o crédito funcionar",
+          "score": 0
+        },
+        {
+          "text": "Ignorar a falha e retornar sucesso ao cliente",
+          "score": 0
+        }
+      ],
+      "explanation": "A transação garante atomicidade: ou todas as operações da transferência são confirmadas, ou as alterações são revertidas."
+    },
+    {
+      "id": 5,
+      "category": "Validação e segurança",
+      "level": "Intermediário",
+      "question": "Uma API recebe um JSON para cadastrar um usuário. Por que validar o payload no servidor continua necessário mesmo que o formulário front-end já valide os campos?",
+      "competency": "api_validation_security",
+      "competencyLabel": "Validação de dados e segurança de APIs",
+      "options": [
+        {
+          "text": "Porque qualquer cliente pode chamar a API diretamente e enviar dados fora das regras da interface",
+          "score": 3,
+          "level": "Intermediário",
+          "isCorrect": true
+        },
+        {
+          "text": "Porque a validação front-end sempre altera os dados enviados",
+          "score": 0
+        },
+        {
+          "text": "Porque o servidor não consegue receber JSON de formulários",
+          "score": 0
+        },
+        {
+          "text": "Porque validação no servidor serve apenas para melhorar a aparência da página",
+          "score": 0
+        }
+      ],
+      "explanation": "A validação no servidor é uma fronteira de confiança. Clientes podem ser modificados ou ignorar completamente as validações da interface."
+    },
+    {
+      "id": 6,
+      "category": "Tratamento de erros e APIs",
+      "level": "Intermediário",
+      "question": "Uma rota Express encontra uma falha inesperada ao consultar o banco. Qual resposta representa uma prática segura e consistente para a API?",
+      "competency": "api_error_handling",
+      "competencyLabel": "Tratamento de erros e confiabilidade de APIs",
+      "options": [
+        {
+          "text": "Retornar HTTP 200 com uma mensagem dizendo que ocorreu um erro",
+          "score": 0
+        },
+        {
+          "text": "Enviar stack trace, credenciais e detalhes internos do banco ao cliente",
+          "score": 0
+        },
+        {
+          "text": "Encaminhar o erro ao middleware central, registrar detalhes no servidor e retornar uma mensagem genérica com HTTP 500",
+          "score": 3,
+          "level": "Intermediário",
+          "isCorrect": true
+        },
+        {
+          "text": "Encerrar o processo Node.js para cada erro de consulta",
+          "score": 0
+        }
+      ],
+      "explanation": "O tratamento centralizado padroniza respostas, permite registrar detalhes para diagnóstico e evita expor informações internas ao consumidor da API."
+    }
+  ]
+}

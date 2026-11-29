@@ -1,0 +1,444 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private user account and PII record strictly accessible only to the account owner or an administrator.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 254 },
+        "emailVerified": { "type": "boolean" },
+        "role": { "type": "string", "enum": ["member", "admin"] },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "username": { "type": "string", "minLength": 3, "maxLength": 40, "pattern": "^[a-z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "emailVerified", "role", "displayName", "username", "createdAt", "updatedAt"]
+    },
+    "PublicTechProfile": {
+      "title": "PublicTechProfile",
+      "description": "Public shareable Tech ID profile without private PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "username": { "type": "string", "minLength": 3, "maxLength": 40, "pattern": "^[a-z0-9_\\-]+$" },
+        "photoUrl": { "type": "string", "maxLength": 500 },
+        "bio": { "type": "string", "maxLength": 500 },
+        "interests": { "type": "array", "description": "Up to 8 technical interest areas" },
+        "role": { "type": "string", "enum": ["member", "admin"] },
+        "xp": { "type": "number" },
+        "level": { "type": "number" },
+        "completedProjectsCount": { "type": "number" },
+        "inProgressProjectsCount": { "type": "number" },
+        "detectedTechnologies": { "type": "array", "description": "Up to 40 technologies detected across repositories" },
+        "demonstratedSkills": { "type": "array", "description": "Up to 40 verified competencies from approved analyses" },
+        "badges": { "type": "array", "description": "Up to 30 unlocked badge IDs" },
+        "isPublic": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "username",
+        "photoUrl",
+        "bio",
+        "interests",
+        "role",
+        "xp",
+        "level",
+        "completedProjectsCount",
+        "inProgressProjectsCount",
+        "detectedTechnologies",
+        "demonstratedSkills",
+        "badges",
+        "isPublic",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted administrator membership document used by Firestore Security Rules for RBAC.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "grantedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "grantedBy", "createdAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Project catalog category managed by administrators.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-z0-9\\-]+$" },
+        "description": { "type": "string", "minLength": 5, "maxLength": 300 },
+        "areaCode": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "sortOrder": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "slug", "description", "areaCode", "sortOrder", "active", "createdAt", "updatedAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Practical technology project in the Project Hub catalog.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categoryName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "difficulty": { "type": "string", "enum": ["iniciante", "intermediario", "avancado", "especialista"] },
+        "xpReward": { "type": "number" },
+        "suggestedTechnologies": { "type": "array", "description": "Up to 15 suggested technologies" },
+        "objectives": { "type": "array", "description": "Up to 12 learning objectives" },
+        "requirements": { "type": "array", "description": "Up to 15 technical requirements" },
+        "executionSteps": { "type": "array", "description": "Up to 15 execution steps" },
+        "evaluationCriteria": { "type": "array", "description": "Up to 12 evaluation criteria" },
+        "deadline": { "type": "string", "maxLength": 32 },
+        "status": { "type": "string", "enum": ["published", "draft", "archived"] },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "title",
+        "description",
+        "categoryId",
+        "categoryName",
+        "difficulty",
+        "xpReward",
+        "suggestedTechnologies",
+        "objectives",
+        "requirements",
+        "executionSteps",
+        "evaluationCriteria",
+        "deadline",
+        "status",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Submission": {
+      "title": "Submission",
+      "description": "Member submission of a practical project with GitHub link, description, and review workflow status.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectTitle": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categoryName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "difficulty": { "type": "string", "enum": ["iniciante", "intermediario", "avancado", "especialista"] },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userDisplayName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "username": { "type": "string", "minLength": 3, "maxLength": 40, "pattern": "^[a-z0-9_\\-]+$" },
+        "status": { "type": "string", "enum": ["in_progress", "pending_review", "in_review", "approved", "needs_changes"] },
+        "githubUrl": { "type": "string", "maxLength": 300 },
+        "solutionDescription": { "type": "string", "maxLength": 3000 },
+        "technologiesUsed": { "type": "array", "description": "Up to 20 technologies used" },
+        "evidenceUrls": { "type": "array", "description": "Up to 10 evidence URLs" },
+        "latestReportId": { "type": "string", "maxLength": 64 },
+        "reviewerNotes": { "type": "string", "maxLength": 1500 },
+        "reviewedBy": { "type": "string", "maxLength": 128 },
+        "xpAwarded": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "projectId",
+        "projectTitle",
+        "categoryId",
+        "categoryName",
+        "difficulty",
+        "userId",
+        "userDisplayName",
+        "username",
+        "status",
+        "githubUrl",
+        "solutionDescription",
+        "technologiesUsed",
+        "evidenceUrls",
+        "latestReportId",
+        "reviewerNotes",
+        "reviewedBy",
+        "xpAwarded",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AnalysisReport": {
+      "title": "AnalysisReport",
+      "description": "Static GitHub repository analysis report generated by the Python Tech Analyzer.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "submissionId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectTitle": { "type": "string", "maxLength": 120 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "repositoryFullName": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "repositoryUrl": { "type": "string", "minLength": 15, "maxLength": 300 },
+        "defaultBranch": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "isPrivateRepo": { "type": "boolean" },
+        "analyzerVersion": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "languages": { "type": "array", "description": "Up to 20 languages" },
+        "frameworks": { "type": "array", "description": "Up to 20 frameworks" },
+        "libraries": { "type": "array", "description": "Up to 30 libraries" },
+        "tools": { "type": "array", "description": "Up to 20 tools" },
+        "infrastructure": { "type": "array", "description": "Up to 20 infrastructure technologies" },
+        "frontendTechnologies": { "type": "array", "description": "Up to 20 Front-end technologies" },
+        "backendTechnologies": { "type": "array", "description": "Up to 20 Back-end technologies" },
+        "dataAnalyticsTechnologies": { "type": "array", "description": "Up to 20 Data & Analytics technologies" },
+        "cybersecurityTechnologies": { "type": "array", "description": "Up to 20 Cybersecurity tools with concrete evidence" },
+        "configFiles": { "type": "array", "description": "Up to 30 configuration files" },
+        "analyzedFiles": { "type": "array", "description": "Up to 40 key files inspected by the static analyzer" },
+        "dependencies": { "type": "array", "description": "Up to 40 parsed dependencies" },
+        "readmePresent": { "type": "boolean" },
+        "readmeLength": { "type": "number" },
+        "readmeSections": { "type": "array", "description": "Up to 20 detected README sections" },
+        "detectedTechnologies": { "type": "array", "description": "Up to 40 detected technologies" },
+        "demonstratedSkills": { "type": "array", "description": "Up to 30 verified competencies with static evidence" },
+        "evidenceSummary": { "type": "array", "description": "Up to 25 static evidence items" },
+        "requirementsMet": { "type": "array", "description": "Up to 20 project requirements verified statically" },
+        "requirementsMissing": { "type": "array", "description": "Up to 20 project requirements not yet evidenced" },
+        "humanReviewPoints": { "type": "array", "description": "Up to 20 points requiring human technical review" },
+        "declaredTechnologies": { "type": "array", "description": "Up to 20 technologies declared by the member" },
+        "analysisStatus": { "type": "string", "enum": ["pending", "processing", "completed", "failed", "requires_review"] },
+        "secretsRedactedCount": { "type": "number" },
+        "errorMessage": { "type": "string", "maxLength": 400 },
+        "filesScanned": { "type": "number" },
+        "codeExecuted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "submissionId",
+        "projectId",
+        "userId",
+        "repositoryFullName",
+        "repositoryUrl",
+        "defaultBranch",
+        "analyzerVersion",
+        "languages",
+        "frameworks",
+        "libraries",
+        "tools",
+        "infrastructure",
+        "configFiles",
+        "dependencies",
+        "readmePresent",
+        "readmeLength",
+        "readmeSections",
+        "detectedTechnologies",
+        "demonstratedSkills",
+        "evidenceSummary",
+        "filesScanned",
+        "codeExecuted",
+        "createdAt"
+      ]
+    },
+    "Badge": {
+      "title": "Badge",
+      "description": "Gamification badge definition managed by administrators.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "description": { "type": "string", "minLength": 5, "maxLength": 300 },
+        "criteria": { "type": "string", "minLength": 5, "maxLength": 300 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "xpBonus": { "type": "number" },
+        "tier": { "type": "string", "enum": ["bronze", "prata", "ouro", "platina"] },
+        "iconName": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "description", "criteria", "category", "xpBonus", "tier", "iconName", "active", "createdAt", "updatedAt"]
+    },
+    "Mission": {
+      "title": "Mission",
+      "description": "Verified gamification mission for community members.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 3, "maxLength": 100 },
+        "description": { "type": "string", "minLength": 5, "maxLength": 300 },
+        "area": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "xpReward": { "type": "number" },
+        "targetCount": { "type": "number" },
+        "actionType": { "type": "string", "enum": ["complete_projects", "run_analyzer", "complete_area_project", "earn_badges"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "description", "area", "xpReward", "targetCount", "actionType", "active", "createdAt", "updatedAt"]
+    },
+    "ActivityEvent": {
+      "title": "ActivityEvent",
+      "description": "Chronological Tech Journey and gamification activity log entry for a user.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["project_started", "submission_sent", "analysis_completed", "project_approved", "badge_earned", "level_up", "changes_requested"] },
+        "title": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "description": { "type": "string", "minLength": 3, "maxLength": 500 },
+        "area": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "projectId": { "type": "string", "maxLength": 64 },
+        "submissionId": { "type": "string", "maxLength": 64 },
+        "xpDelta": { "type": "number" },
+        "technologies": { "type": "array", "description": "Up to 15 technologies" },
+        "skills": { "type": "array", "description": "Up to 15 skills" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "type", "title", "description", "area", "projectId", "submissionId", "xpDelta", "technologies", "skills", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Server and processing audit log record accessible to administrators.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "action": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "targetType": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "summary": { "type": "string", "minLength": 2, "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "actorUid", "action", "targetType", "targetId", "summary", "createdAt"]
+    },
+    "TechnologyItem": {
+      "title": "TechnologyItem",
+      "description": "Catalog of platform technologies managed by administrators.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "type": { "type": "string", "enum": ["language", "framework", "library", "tool", "infrastructure", "database"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "category", "type", "active", "createdAt", "updatedAt"]
+    },
+    "UserSkill": {
+      "title": "UserSkill",
+      "description": "Individual member skill tracking declared, in-development, and verified demonstrated competencies.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "technologyId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "technologyName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "status": { "type": "string", "enum": ["declared", "in_development", "demonstrated"] },
+        "evidence": { "type": "string", "maxLength": 300 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "technologyId", "technologyName", "status", "evidence", "updatedAt"]
+    },
+    "UserAchievement": {
+      "title": "UserAchievement",
+      "description": "Deterministic record of an achievement unlocked by a member through verified approval.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "achievementId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "unlockedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "achievementId", "unlockedAt"]
+    },
+    "XpHistoryEntry": {
+      "title": "XpHistoryEntry",
+      "description": "Immutable XP ledger entry preventing duplicate rewards per approved submission.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "amount": { "type": "number" },
+        "reason": { "type": "string", "minLength": 3, "maxLength": 240 },
+        "referenceId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "amount", "reason", "referenceId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Private user account records with PII (email, verification status, role). Readable only by owner or admin."
+    },
+    "/publicProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicTechProfile" },
+      "description": "Public shareable Tech ID profiles without private PII. Readable when public, writable via strict action tiers."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted admin role membership documents."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Project catalog categories managed exclusively by admins."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Project Hub catalog items managed exclusively by admins."
+    },
+    "/submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/Submission" },
+      "description": "Member project submissions with workflow status transitions and admin review."
+    },
+    "/analysisReports/{reportId}": {
+      "schema": { "$ref": "#/entities/AnalysisReport" },
+      "description": "Static GitHub repository analysis reports produced by the Python Tech Analyzer."
+    },
+    "/badges/{badgeId}": {
+      "schema": { "$ref": "#/entities/Badge" },
+      "description": "Gamification badges managed exclusively by admins."
+    },
+    "/missions/{missionId}": {
+      "schema": { "$ref": "#/entities/Mission" },
+      "description": "Verified gamification missions managed exclusively by admins."
+    },
+    "/activities/{activityId}": {
+      "schema": { "$ref": "#/entities/ActivityEvent" },
+      "description": "Member Tech Journey and verified gamification timeline events."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Audit and processing logs readable exclusively by admins."
+    },
+    "/technologies/{technologyId}": {
+      "schema": { "$ref": "#/entities/TechnologyItem" },
+      "description": "Catalog of supported technologies managed exclusively by admins."
+    },
+    "/user_skills/{skillId}": {
+      "schema": { "$ref": "#/entities/UserSkill" },
+      "description": "Member skills distinguishing declared/in_development skills from admin-verified demonstrated skills."
+    },
+    "/user_achievements/{recordId}": {
+      "schema": { "$ref": "#/entities/UserAchievement" },
+      "description": "Deterministic unlocked achievement records granted exclusively via verified admin approval."
+    },
+    "/xp_history/{entryId}": {
+      "schema": { "$ref": "#/entities/XpHistoryEntry" },
+      "description": "Immutable XP ledger preventing duplicate rewards per approved submission."
+    }
+  }
+}

@@ -1,0 +1,878 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // =========================================================================
+    // GLOBAL SAFETY NET (Default Deny)
+    // =========================================================================
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // =========================================================================
+    // HARDENED PRIMITIVE HELPERS
+    // =========================================================================
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'giselealencar.ms@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidUsername(u) {
+      return u is string && u.size() >= 3 && u.size() <= 40 && u.matches('^[a-z0-9_\\-]+$');
+    }
+
+    function isValidSlug(s) {
+      return s is string && s.size() >= 2 && s.size() <= 80 && s.matches('^[a-z0-9\\-]+$');
+    }
+
+    function isBoundedStringList(arr, maxLen) {
+      return arr is list && arr.size() <= maxLen && (arr.size() == 0 || arr[0] is string);
+    }
+
+    function isValidDifficulty(d) {
+      return d in ['iniciante', 'intermediario', 'avancado', 'especialista'];
+    }
+
+    function isValidSubmissionStatus(s) {
+      return s in ['in_progress', 'pending_review', 'in_review', 'approved', 'needs_changes'];
+    }
+
+    function isValidProjectStatus(s) {
+      return s in ['published', 'draft', 'archived'];
+    }
+
+    function isValidActivityType(t) {
+      return t in [
+        'project_started',
+        'submission_sent',
+        'analysis_completed',
+        'project_approved',
+        'badge_earned',
+        'level_up',
+        'changes_requested'
+      ];
+    }
+
+    function isValidBadgeTier(t) {
+      return t in ['bronze', 'prata', 'ouro', 'platina'];
+    }
+
+    function isValidMissionAction(a) {
+      return a in ['complete_projects', 'run_analyzer', 'complete_area_project', 'earn_badges'];
+    }
+
+    function isValidTechnologyType(t) {
+      return t in ['language', 'framework', 'library', 'tool', 'infrastructure', 'database'];
+    }
+
+    function isValidUserSkillStatus(s) {
+      return s in ['declared', 'in_development', 'demonstrated'];
+    }
+
+    function isValidAnalysisStatus(s) {
+      return s in ['pending', 'processing', 'completed', 'failed', 'requires_review'];
+    }
+
+    function isSafePhotoUrl(url) {
+      return url is string
+        && url.size() <= 500
+        && (
+          url == '' ||
+          url.matches('^https://[^\\s]+$') ||
+          url.matches('^/(src/)?assets/[A-Za-z0-9_./\\-]+$')
+        )
+        && !url.matches('.*\\.\\..*');
+    }
+
+    function isSafeGithubRepoUrl(url) {
+      return url is string
+        && url.size() <= 300
+        && url.matches('^https://github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$')
+        && !url.matches('.*\\.\\..*');
+    }
+
+    // =========================================================================
+    // ENTITY VALIDATION BLUEPRINTS (Anti-Update-Gap)
+    // =========================================================================
+    function isValidUserAccount(data) {
+      return data.keys().hasAll(['uid', 'email', 'emailVerified', 'role', 'displayName', 'username', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'emailVerified', 'role', 'displayName', 'username', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 254
+        && data.emailVerified is bool
+        && data.role in ['member', 'admin']
+        && data.displayName is string && data.displayName.size() >= 2 && data.displayName.size() <= 100
+        && isValidUsername(data.username)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPublicProfile(data) {
+      return data.keys().hasAll([
+          'uid', 'displayName', 'username', 'photoUrl', 'bio', 'interests', 'role',
+          'xp', 'level', 'completedProjectsCount', 'inProgressProjectsCount',
+          'detectedTechnologies', 'demonstratedSkills', 'badges', 'isPublic',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'displayName', 'username', 'photoUrl', 'bio', 'interests', 'role',
+          'xp', 'level', 'completedProjectsCount', 'inProgressProjectsCount',
+          'detectedTechnologies', 'demonstratedSkills', 'badges', 'isPublic',
+          'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.uid)
+        && data.displayName is string && data.displayName.size() >= 2 && data.displayName.size() <= 100
+        && isValidUsername(data.username)
+        && isSafePhotoUrl(data.photoUrl)
+        && data.bio is string && data.bio.size() <= 500
+        && isBoundedStringList(data.interests, 8)
+        && data.role in ['member', 'admin']
+        && data.xp is number && data.xp >= 0 && data.xp <= 1000000
+        && data.level is number && data.level >= 1 && data.level <= 100
+        && data.completedProjectsCount is number && data.completedProjectsCount >= 0 && data.completedProjectsCount <= 5000
+        && data.inProgressProjectsCount is number && data.inProgressProjectsCount >= 0 && data.inProgressProjectsCount <= 5000
+        && isBoundedStringList(data.detectedTechnologies, 40)
+        && isBoundedStringList(data.demonstratedSkills, 40)
+        && isBoundedStringList(data.badges, 30)
+        && data.isPublic is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAdminRecord(data) {
+      return data.keys().hasAll(['uid', 'grantedBy', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'grantedBy', 'createdAt'])
+        && isValidId(data.uid)
+        && isValidId(data.grantedBy)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidCategory(data) {
+      return data.keys().hasAll(['id', 'name', 'slug', 'description', 'areaCode', 'sortOrder', 'active', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'name', 'slug', 'description', 'areaCode', 'sortOrder', 'active', 'createdAt', 'updatedAt'])
+        && isValidId(data.id)
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 80
+        && isValidSlug(data.slug)
+        && data.description is string && data.description.size() >= 5 && data.description.size() <= 300
+        && data.areaCode is string && data.areaCode.size() >= 2 && data.areaCode.size() <= 40
+        && data.sortOrder is number && data.sortOrder >= 0 && data.sortOrder <= 1000
+        && data.active is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidProject(data) {
+      return data.keys().hasAll([
+          'id', 'title', 'description', 'categoryId', 'categoryName', 'difficulty',
+          'xpReward', 'suggestedTechnologies', 'objectives', 'requirements',
+          'executionSteps', 'evaluationCriteria', 'deadline', 'status',
+          'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'title', 'description', 'categoryId', 'categoryName', 'difficulty',
+          'xpReward', 'suggestedTechnologies', 'objectives', 'requirements',
+          'executionSteps', 'evaluationCriteria', 'deadline', 'status',
+          'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && data.title is string && data.title.size() >= 3 && data.title.size() <= 120
+        && data.description is string && data.description.size() >= 10 && data.description.size() <= 2000
+        && isValidId(data.categoryId)
+        && data.categoryName is string && data.categoryName.size() >= 2 && data.categoryName.size() <= 80
+        && isValidDifficulty(data.difficulty)
+        && data.xpReward is number && data.xpReward >= 50 && data.xpReward <= 5000
+        && isBoundedStringList(data.suggestedTechnologies, 15)
+        && isBoundedStringList(data.objectives, 12)
+        && isBoundedStringList(data.requirements, 15)
+        && isBoundedStringList(data.executionSteps, 15)
+        && isBoundedStringList(data.evaluationCriteria, 12)
+        && data.deadline is string && data.deadline.size() <= 32
+        && isValidProjectStatus(data.status)
+        && isValidId(data.createdBy)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSubmission(data) {
+      return data.keys().hasAll([
+          'id', 'projectId', 'projectTitle', 'categoryId', 'categoryName', 'difficulty',
+          'userId', 'userDisplayName', 'username', 'status', 'githubUrl',
+          'solutionDescription', 'technologiesUsed', 'evidenceUrls',
+          'latestReportId', 'reviewerNotes', 'reviewedBy', 'xpAwarded',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'projectId', 'projectTitle', 'categoryId', 'categoryName', 'difficulty',
+          'userId', 'userDisplayName', 'username', 'status', 'githubUrl',
+          'solutionDescription', 'technologiesUsed', 'evidenceUrls',
+          'latestReportId', 'reviewerNotes', 'reviewedBy', 'xpAwarded',
+          'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isValidId(data.projectId)
+        && data.projectTitle is string && data.projectTitle.size() >= 3 && data.projectTitle.size() <= 120
+        && isValidId(data.categoryId)
+        && data.categoryName is string && data.categoryName.size() >= 2 && data.categoryName.size() <= 80
+        && isValidDifficulty(data.difficulty)
+        && isValidId(data.userId)
+        && data.userDisplayName is string && data.userDisplayName.size() >= 2 && data.userDisplayName.size() <= 100
+        && isValidUsername(data.username)
+        && isValidSubmissionStatus(data.status)
+        && (data.githubUrl == '' || isSafeGithubRepoUrl(data.githubUrl))
+        && data.solutionDescription is string && data.solutionDescription.size() <= 3000
+        && isBoundedStringList(data.technologiesUsed, 20)
+        && isBoundedStringList(data.evidenceUrls, 10)
+        && data.latestReportId is string && data.latestReportId.size() <= 64
+        && data.reviewerNotes is string && data.reviewerNotes.size() <= 1500
+        && data.reviewedBy is string && data.reviewedBy.size() <= 128
+        && data.xpAwarded is number && data.xpAwarded >= 0 && data.xpAwarded <= 5000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAnalysisReport(data) {
+      return data.keys().hasAll([
+          'id', 'submissionId', 'projectId', 'userId', 'repositoryFullName',
+          'repositoryUrl', 'defaultBranch', 'analyzerVersion', 'languages',
+          'frameworks', 'libraries', 'tools', 'infrastructure', 'configFiles',
+          'dependencies', 'readmePresent', 'readmeLength', 'readmeSections',
+          'detectedTechnologies', 'demonstratedSkills', 'evidenceSummary',
+          'filesScanned', 'codeExecuted', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'submissionId', 'projectId', 'projectTitle', 'userId', 'repositoryFullName',
+          'repositoryUrl', 'defaultBranch', 'isPrivateRepo', 'analyzerVersion', 'languages',
+          'frameworks', 'libraries', 'tools', 'infrastructure',
+          'frontendTechnologies', 'backendTechnologies', 'dataAnalyticsTechnologies', 'cybersecurityTechnologies',
+          'configFiles', 'analyzedFiles', 'dependencies', 'readmePresent', 'readmeLength', 'readmeSections',
+          'detectedTechnologies', 'demonstratedSkills', 'evidenceSummary',
+          'requirementsMet', 'requirementsMissing', 'humanReviewPoints', 'declaredTechnologies',
+          'analysisStatus', 'secretsRedactedCount', 'errorMessage',
+          'filesScanned', 'codeExecuted', 'createdAt'
+        ])
+        && isValidId(data.id)
+        && isValidId(data.submissionId)
+        && isValidId(data.projectId)
+        && (!('projectTitle' in data) || (data.projectTitle is string && data.projectTitle.size() <= 120))
+        && isValidId(data.userId)
+        && data.repositoryFullName is string && data.repositoryFullName.size() >= 3 && data.repositoryFullName.size() <= 160
+        && isSafeGithubRepoUrl(data.repositoryUrl)
+        && data.defaultBranch is string && data.defaultBranch.size() >= 1 && data.defaultBranch.size() <= 80
+        && (!('isPrivateRepo' in data) || data.isPrivateRepo is bool)
+        && data.analyzerVersion is string && data.analyzerVersion.size() >= 1 && data.analyzerVersion.size() <= 32
+        && isBoundedStringList(data.languages, 20)
+        && isBoundedStringList(data.frameworks, 20)
+        && isBoundedStringList(data.libraries, 30)
+        && isBoundedStringList(data.tools, 20)
+        && isBoundedStringList(data.infrastructure, 20)
+        && (!('frontendTechnologies' in data) || isBoundedStringList(data.frontendTechnologies, 20))
+        && (!('backendTechnologies' in data) || isBoundedStringList(data.backendTechnologies, 20))
+        && (!('dataAnalyticsTechnologies' in data) || isBoundedStringList(data.dataAnalyticsTechnologies, 20))
+        && (!('cybersecurityTechnologies' in data) || isBoundedStringList(data.cybersecurityTechnologies, 20))
+        && isBoundedStringList(data.configFiles, 30)
+        && (!('analyzedFiles' in data) || isBoundedStringList(data.analyzedFiles, 40))
+        && isBoundedStringList(data.dependencies, 40)
+        && data.readmePresent is bool
+        && data.readmeLength is number && data.readmeLength >= 0 && data.readmeLength <= 500000
+        && isBoundedStringList(data.readmeSections, 20)
+        && isBoundedStringList(data.detectedTechnologies, 40)
+        && isBoundedStringList(data.demonstratedSkills, 30)
+        && isBoundedStringList(data.evidenceSummary, 25)
+        && (!('requirementsMet' in data) || isBoundedStringList(data.requirementsMet, 20))
+        && (!('requirementsMissing' in data) || isBoundedStringList(data.requirementsMissing, 20))
+        && (!('humanReviewPoints' in data) || isBoundedStringList(data.humanReviewPoints, 20))
+        && (!('declaredTechnologies' in data) || isBoundedStringList(data.declaredTechnologies, 20))
+        && (!('analysisStatus' in data) || isValidAnalysisStatus(data.analysisStatus))
+        && (!('secretsRedactedCount' in data) || (data.secretsRedactedCount is number && data.secretsRedactedCount >= 0 && data.secretsRedactedCount <= 1000))
+        && (!('errorMessage' in data) || (data.errorMessage is string && data.errorMessage.size() <= 400))
+        && data.filesScanned is number && data.filesScanned >= 0 && data.filesScanned <= 100000
+        && data.codeExecuted == false
+        && data.createdAt is timestamp;
+    }
+
+    function isValidBadge(data) {
+      return data.keys().hasAll(['id', 'name', 'description', 'criteria', 'category', 'xpBonus', 'tier', 'iconName', 'active', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'name', 'description', 'criteria', 'category', 'xpBonus', 'tier', 'iconName', 'active', 'createdAt', 'updatedAt'])
+        && isValidId(data.id)
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 80
+        && data.description is string && data.description.size() >= 5 && data.description.size() <= 300
+        && data.criteria is string && data.criteria.size() >= 5 && data.criteria.size() <= 300
+        && data.category is string && data.category.size() >= 2 && data.category.size() <= 64
+        && data.xpBonus is number && data.xpBonus >= 0 && data.xpBonus <= 2000
+        && isValidBadgeTier(data.tier)
+        && data.iconName is string && data.iconName.size() >= 2 && data.iconName.size() <= 40
+        && data.active is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidMission(data) {
+      return data.keys().hasAll(['id', 'title', 'description', 'area', 'xpReward', 'targetCount', 'actionType', 'active', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'title', 'description', 'area', 'xpReward', 'targetCount', 'actionType', 'active', 'createdAt', 'updatedAt'])
+        && isValidId(data.id)
+        && data.title is string && data.title.size() >= 3 && data.title.size() <= 100
+        && data.description is string && data.description.size() >= 5 && data.description.size() <= 300
+        && data.area is string && data.area.size() >= 2 && data.area.size() <= 64
+        && data.xpReward is number && data.xpReward >= 0 && data.xpReward <= 2000
+        && data.targetCount is number && data.targetCount >= 1 && data.targetCount <= 100
+        && isValidMissionAction(data.actionType)
+        && data.active is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidActivityEvent(data) {
+      return data.keys().hasAll(['id', 'userId', 'type', 'title', 'description', 'area', 'projectId', 'submissionId', 'xpDelta', 'technologies', 'skills', 'createdAt'])
+        && data.keys().hasOnly(['id', 'userId', 'type', 'title', 'description', 'area', 'projectId', 'submissionId', 'xpDelta', 'technologies', 'skills', 'createdAt'])
+        && isValidId(data.id)
+        && isValidId(data.userId)
+        && isValidActivityType(data.type)
+        && data.title is string && data.title.size() >= 3 && data.title.size() <= 140
+        && data.description is string && data.description.size() >= 3 && data.description.size() <= 500
+        && data.area is string && data.area.size() >= 2 && data.area.size() <= 64
+        && data.projectId is string && data.projectId.size() <= 64
+        && data.submissionId is string && data.submissionId.size() <= 64
+        && data.xpDelta is number && data.xpDelta >= 0 && data.xpDelta <= 5000
+        && isBoundedStringList(data.technologies, 15)
+        && isBoundedStringList(data.skills, 15)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidAuditLog(data) {
+      return data.keys().hasAll(['id', 'actorUid', 'action', 'targetType', 'targetId', 'summary', 'createdAt'])
+        && data.keys().hasOnly(['id', 'actorUid', 'action', 'targetType', 'targetId', 'summary', 'createdAt'])
+        && isValidId(data.id)
+        && isValidId(data.actorUid)
+        && data.action is string && data.action.size() >= 2 && data.action.size() <= 80
+        && data.targetType is string && data.targetType.size() >= 2 && data.targetType.size() <= 64
+        && data.targetId is string && data.targetId.size() >= 1 && data.targetId.size() <= 128
+        && data.summary is string && data.summary.size() >= 2 && data.summary.size() <= 300
+        && data.createdAt is timestamp;
+    }
+
+    function isValidTechnology(data) {
+      return data.keys().hasAll(['id', 'name', 'category', 'type', 'active', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'name', 'category', 'type', 'active', 'createdAt', 'updatedAt'])
+        && isValidId(data.id)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 80
+        && data.category is string && data.category.size() >= 2 && data.category.size() <= 64
+        && isValidTechnologyType(data.type)
+        && data.active is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUserSkill(data) {
+      return data.keys().hasAll(['id', 'userId', 'technologyId', 'technologyName', 'status', 'evidence', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'userId', 'technologyId', 'technologyName', 'status', 'evidence', 'updatedAt'])
+        && isValidId(data.id)
+        && isValidId(data.userId)
+        && isValidId(data.technologyId)
+        && data.technologyName is string && data.technologyName.size() >= 1 && data.technologyName.size() <= 80
+        && isValidUserSkillStatus(data.status)
+        && data.evidence is string && data.evidence.size() <= 300
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUserAchievement(data) {
+      return data.keys().hasAll(['id', 'userId', 'achievementId', 'unlockedAt'])
+        && data.keys().hasOnly(['id', 'userId', 'achievementId', 'unlockedAt'])
+        && isValidId(data.id)
+        && isValidId(data.userId)
+        && isValidId(data.achievementId)
+        && data.unlockedAt is timestamp;
+    }
+
+    function isValidXpHistoryEntry(data) {
+      return data.keys().hasAll(['id', 'userId', 'amount', 'reason', 'referenceId', 'createdAt'])
+        && data.keys().hasOnly(['id', 'userId', 'amount', 'reason', 'referenceId', 'createdAt'])
+        && isValidId(data.id)
+        && isValidId(data.userId)
+        && data.amount is number && data.amount > 0 && data.amount <= 5000
+        && data.reason is string && data.reason.size() >= 3 && data.reason.size() <= 240
+        && isValidId(data.referenceId)
+        && data.createdAt is timestamp;
+    }
+
+    // =========================================================================
+    // COLLECTION: test (Connection probe only)
+    // =========================================================================
+    match /test/connection {
+      allow get: if true;
+      allow list, write: if false;
+    }
+
+    // =========================================================================
+    // COLLECTION: admins (Trusted RBAC)
+    // =========================================================================
+    match /admins/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isAdmin()
+        && isValidId(userId)
+        && isValidAdminRecord(incoming())
+        && incoming().uid == userId
+        && incoming().grantedBy == request.auth.uid
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(userId) && userId != request.auth.uid;
+    }
+
+    // =========================================================================
+    // COLLECTION: users (Private PII — strict owner/admin isolation)
+    // =========================================================================
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && isValidUserAccount(incoming())
+        && incoming().uid == userId
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          (isOwner(userId) && incoming().role == 'member' && incoming().email == request.auth.token.email) ||
+          isAdmin()
+        );
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && isValidUserAccount(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            isOwner(userId)
+            && incoming().role == existing().role
+            && incoming().email == existing().email
+            && incoming().emailVerified == request.auth.token.email_verified
+            && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'username', 'emailVerified', 'updatedAt'])
+          )
+        );
+      allow delete: if isAdmin() && isValidId(userId);
+    }
+
+    // =========================================================================
+    // COLLECTION: publicProfiles (Shareable Tech ID — Zero PII)
+    // =========================================================================
+    match /publicProfiles/{userId} {
+      allow get: if isValidId(userId) && (existing().isPublic == true || isOwner(userId) || isAdmin());
+      allow list: if existing().isPublic == true || isAdmin();
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && isValidPublicProfile(incoming())
+        && incoming().uid == userId
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          (
+            isOwner(userId)
+            && incoming().role == 'member'
+            && incoming().xp == 0
+            && incoming().level == 1
+            && incoming().completedProjectsCount == 0
+            && incoming().inProgressProjectsCount == 0
+            && incoming().detectedTechnologies.size() == 0
+            && incoming().demonstratedSkills.size() == 0
+            && incoming().badges.size() == 0
+          ) ||
+          isAdmin()
+        );
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && isValidPublicProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            isOwner(userId)
+            && incoming().role == existing().role
+            && incoming().xp == existing().xp
+            && incoming().level == existing().level
+            && incoming().completedProjectsCount == existing().completedProjectsCount
+            && incoming().inProgressProjectsCount == existing().inProgressProjectsCount
+            && incoming().detectedTechnologies == existing().detectedTechnologies
+            && incoming().demonstratedSkills == existing().demonstratedSkills
+            && incoming().badges == existing().badges
+            && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'username', 'photoUrl', 'bio', 'interests', 'isPublic', 'updatedAt'])
+          )
+        );
+      allow delete: if isAdmin() && isValidId(userId);
+    }
+
+    // =========================================================================
+    // COLLECTION: categories (Admin-managed catalog taxonomy)
+    // =========================================================================
+    match /categories/{categoryId} {
+      allow get: if isValidId(categoryId) && (existing().active == true || isAdmin());
+      allow list: if existing().active == true || isAdmin();
+      allow create: if isAdmin()
+        && isValidId(categoryId)
+        && isValidCategory(incoming())
+        && incoming().id == categoryId
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(categoryId)
+        && isValidCategory(incoming())
+        && incoming().id == existing().id
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'slug', 'description', 'areaCode', 'sortOrder', 'active', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(categoryId);
+    }
+
+    // =========================================================================
+    // COLLECTION: projects (Admin-managed Project Hub catalog)
+    // =========================================================================
+    match /projects/{projectId} {
+      allow get: if isValidId(projectId) && (existing().status == 'published' || isAdmin());
+      allow list: if existing().status == 'published' || isAdmin();
+      allow create: if isAdmin()
+        && isValidId(projectId)
+        && isValidProject(incoming())
+        && incoming().id == projectId
+        && incoming().createdBy == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/categories/$(incoming().categoryId));
+      allow update: if isAdmin()
+        && isValidId(projectId)
+        && isValidProject(incoming())
+        && incoming().id == existing().id
+        && incoming().createdBy == existing().createdBy
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/categories/$(incoming().categoryId))
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'description', 'categoryId', 'categoryName', 'difficulty',
+          'xpReward', 'suggestedTechnologies', 'objectives', 'requirements',
+          'executionSteps', 'evaluationCriteria', 'deadline', 'status', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(projectId);
+    }
+
+    // =========================================================================
+    // COLLECTION: submissions (Member projects & Admin review workflow)
+    // =========================================================================
+    match /submissions/{submissionId} {
+      allow get: if isValidId(submissionId) && (
+        existing().status == 'approved' ||
+        isOwner(existing().userId) ||
+        isAdmin()
+      );
+      allow list: if existing().status == 'approved' ||
+        (isSignedIn() && existing().userId == request.auth.uid) ||
+        isAdmin();
+      allow create: if isVerifiedUser()
+        && isValidId(submissionId)
+        && isValidSubmission(incoming())
+        && incoming().id == submissionId
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/projects/$(incoming().projectId))
+        && (
+          isAdmin() ||
+          (
+            incoming().userId == request.auth.uid
+            && incoming().status in ['in_progress', 'pending_review']
+            && incoming().xpAwarded == 0
+            && incoming().reviewerNotes == ''
+            && incoming().reviewedBy == ''
+            && incoming().latestReportId == ''
+          )
+        );
+      allow update: if isVerifiedUser()
+        && isValidId(submissionId)
+        && isValidSubmission(incoming())
+        && incoming().id == existing().id
+        && incoming().projectId == existing().projectId
+        && incoming().userId == existing().userId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Tier 1: Admin full review & status control
+          (
+            isAdmin()
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'status', 'reviewerNotes', 'reviewedBy', 'xpAwarded', 'latestReportId', 'updatedAt'
+            ])
+          ) ||
+          // Tier 2: Member updates work/submits while not approved (Terminal State Lock)
+          (
+            isOwner(existing().userId)
+            && existing().status in ['in_progress', 'needs_changes', 'pending_review']
+            && incoming().status in ['in_progress', 'pending_review']
+            && incoming().xpAwarded == existing().xpAwarded
+            && incoming().reviewerNotes == existing().reviewerNotes
+            && incoming().reviewedBy == existing().reviewedBy
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'status', 'githubUrl', 'solutionDescription', 'technologiesUsed', 'evidenceUrls', 'latestReportId', 'updatedAt'
+            ])
+          )
+        );
+      allow delete: if isAdmin() && isValidId(submissionId);
+    }
+
+    // =========================================================================
+    // COLLECTION: analysisReports (Python Tech Analyzer static reports)
+    // =========================================================================
+    match /analysisReports/{reportId} {
+      allow get: if isValidId(reportId) && (isOwner(existing().userId) || isAdmin());
+      allow list: if (isSignedIn() && existing().userId == request.auth.uid) || isAdmin();
+      allow create: if isVerifiedUser()
+        && isValidId(reportId)
+        && isValidAnalysisReport(incoming())
+        && incoming().id == reportId
+        && incoming().createdAt == request.time
+        && exists(/databases/$(database)/documents/submissions/$(incoming().submissionId))
+        && (
+          isAdmin() ||
+          (
+            incoming().userId == request.auth.uid
+            && get(/databases/$(database)/documents/submissions/$(incoming().submissionId)).data.userId == request.auth.uid
+          )
+        );
+      allow update: if isVerifiedUser()
+        && isValidId(reportId)
+        && isValidAnalysisReport(incoming())
+        && incoming().id == existing().id
+        && incoming().submissionId == existing().submissionId
+        && incoming().projectId == existing().projectId
+        && incoming().userId == existing().userId
+        && incoming().createdAt == existing().createdAt
+        && (
+          // Terminal State Lock: only pending/processing jobs may transition to finalized reports
+          (
+            (isOwner(existing().userId) || isAdmin())
+            && ('analysisStatus' in existing())
+            && existing().analysisStatus in ['pending', 'processing']
+            && ('analysisStatus' in incoming())
+            && incoming().analysisStatus in ['processing', 'completed', 'failed', 'requires_review']
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'projectTitle', 'repositoryFullName', 'repositoryUrl', 'defaultBranch', 'isPrivateRepo',
+              'analyzerVersion', 'languages', 'frameworks', 'libraries', 'tools', 'infrastructure',
+              'frontendTechnologies', 'backendTechnologies', 'dataAnalyticsTechnologies', 'cybersecurityTechnologies',
+              'configFiles', 'analyzedFiles', 'dependencies', 'readmePresent', 'readmeLength', 'readmeSections',
+              'detectedTechnologies', 'demonstratedSkills', 'evidenceSummary',
+              'requirementsMet', 'requirementsMissing', 'humanReviewPoints', 'declaredTechnologies',
+              'analysisStatus', 'secretsRedactedCount', 'errorMessage', 'filesScanned', 'codeExecuted'
+            ])
+          )
+        );
+      allow delete: if isAdmin() && isValidId(reportId);
+    }
+
+    // =========================================================================
+    // COLLECTION: badges (Admin-managed gamification badges)
+    // =========================================================================
+    match /badges/{badgeId} {
+      allow get: if isValidId(badgeId) && (existing().active == true || isAdmin());
+      allow list: if existing().active == true || isAdmin();
+      allow create: if isAdmin()
+        && isValidId(badgeId)
+        && isValidBadge(incoming())
+        && incoming().id == badgeId
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(badgeId)
+        && isValidBadge(incoming())
+        && incoming().id == existing().id
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'description', 'criteria', 'category', 'xpBonus', 'tier', 'iconName', 'active', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(badgeId);
+    }
+
+    // =========================================================================
+    // COLLECTION: missions (Admin-managed gamification missions)
+    // =========================================================================
+    match /missions/{missionId} {
+      allow get: if isValidId(missionId) && (existing().active == true || isAdmin());
+      allow list: if existing().active == true || isAdmin();
+      allow create: if isAdmin()
+        && isValidId(missionId)
+        && isValidMission(incoming())
+        && incoming().id == missionId
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(missionId)
+        && isValidMission(incoming())
+        && incoming().id == existing().id
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'description', 'area', 'xpReward', 'targetCount', 'actionType', 'active', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(missionId);
+    }
+
+    // =========================================================================
+    // COLLECTION: activities (Member Tech Journey & Gamification Timeline)
+    // =========================================================================
+    match /activities/{activityId} {
+      allow get: if isValidId(activityId) && (isOwner(existing().userId) || isAdmin());
+      allow list: if (isSignedIn() && existing().userId == request.auth.uid) || isAdmin();
+      allow create: if isVerifiedUser()
+        && isValidId(activityId)
+        && isValidActivityEvent(incoming())
+        && incoming().id == activityId
+        && incoming().createdAt == request.time
+        && (
+          isAdmin() ||
+          (
+            incoming().userId == request.auth.uid
+            && incoming().type in ['project_started', 'submission_sent', 'analysis_completed']
+            && incoming().xpDelta == 0
+          )
+        );
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(activityId);
+    }
+
+    // =========================================================================
+    // COLLECTION: auditLogs (Processing & Admin Audit Trail)
+    // =========================================================================
+    match /auditLogs/{logId} {
+      allow get: if isValidId(logId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isAdmin()
+        && isValidId(logId)
+        && isValidAuditLog(incoming())
+        && incoming().id == logId
+        && incoming().actorUid == request.auth.uid
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    // =========================================================================
+    // COLLECTION: technologies (Admin-managed platform technology catalog)
+    // =========================================================================
+    match /technologies/{technologyId} {
+      allow get: if isValidId(technologyId) && (existing().active == true || isAdmin());
+      allow list: if existing().active == true || isAdmin();
+      allow create: if isAdmin()
+        && isValidId(technologyId)
+        && isValidTechnology(incoming())
+        && incoming().id == technologyId
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(technologyId)
+        && isValidTechnology(incoming())
+        && incoming().id == existing().id
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'category', 'type', 'active', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(technologyId);
+    }
+
+    // =========================================================================
+    // COLLECTION: user_skills (Declared vs In-Development vs Verified Demonstrated)
+    // =========================================================================
+    match /user_skills/{skillId} {
+      allow get: if isValidId(skillId) && (
+        existing().status == 'demonstrated' ||
+        isOwner(existing().userId) ||
+        isAdmin()
+      );
+      allow list: if existing().status == 'demonstrated' ||
+        (isSignedIn() && existing().userId == request.auth.uid) ||
+        isAdmin();
+      allow create: if isVerifiedUser()
+        && isValidId(skillId)
+        && isValidUserSkill(incoming())
+        && incoming().id == skillId
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            incoming().userId == request.auth.uid
+            && incoming().status in ['declared', 'in_development']
+          )
+        );
+      allow update: if isVerifiedUser()
+        && isValidId(skillId)
+        && isValidUserSkill(incoming())
+        && incoming().id == existing().id
+        && incoming().userId == existing().userId
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            isOwner(existing().userId)
+            && existing().status != 'demonstrated'
+            && incoming().status in ['declared', 'in_development']
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'evidence', 'technologyName', 'updatedAt'])
+          )
+        );
+      allow delete: if isVerifiedUser()
+        && isValidId(skillId)
+        && (
+          isAdmin() ||
+          (isOwner(existing().userId) && existing().status != 'demonstrated')
+        );
+    }
+
+    // =========================================================================
+    // COLLECTION: user_achievements (Admin-granted deterministic unlocks)
+    // =========================================================================
+    match /user_achievements/{recordId} {
+      allow get: if isValidId(recordId) && (isOwner(existing().userId) || isAdmin());
+      allow list: if (isSignedIn() && existing().userId == request.auth.uid) || isAdmin();
+      allow create: if isAdmin()
+        && isValidId(recordId)
+        && isValidUserAchievement(incoming())
+        && incoming().id == recordId
+        && incoming().unlockedAt == request.time;
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(recordId);
+    }
+
+    // =========================================================================
+    // COLLECTION: xp_history (Immutable XP Ledger — blocks duplicate rewards)
+    // =========================================================================
+    match /xp_history/{entryId} {
+      allow get: if isValidId(entryId) && (isOwner(existing().userId) || isAdmin());
+      allow list: if (isSignedIn() && existing().userId == request.auth.uid) || isAdmin();
+      allow create: if isAdmin()
+        && isValidId(entryId)
+        && isValidXpHistoryEntry(incoming())
+        && incoming().id == entryId
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if false;
+    }
+  }
+}

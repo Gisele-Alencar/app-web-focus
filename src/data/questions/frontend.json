@@ -1,0 +1,180 @@
+{
+  "trackId": "frontend",
+  "trackName": "Front-end",
+  "questions": [
+    {
+      "id": 1,
+      "category": "HTML e fundamentos da interface",
+      "level": "Iniciante",
+      "question": "Uma página possui cabeçalho, navegação, conteúdo principal e rodapé. Qual elemento HTML semântico deve envolver o conteúdo principal e único daquela página?",
+      "competency": "html_semantics",
+      "competencyLabel": "HTML semântico e estrutura de páginas",
+      "options": [
+        {
+          "text": "<main>",
+          "score": 2,
+          "level": "Iniciante",
+          "isCorrect": true
+        },
+        {
+          "text": "<aside>",
+          "score": 0
+        },
+        {
+          "text": "<footer>",
+          "score": 0
+        },
+        {
+          "text": "<nav>",
+          "score": 0
+        }
+      ],
+      "explanation": "O elemento main identifica o conteúdo dominante da página e deve representar a área principal única do documento."
+    },
+    {
+      "id": 2,
+      "category": "CSS e responsividade",
+      "level": "Iniciante",
+      "question": "Você precisa montar uma grade de cards que se adapte à largura disponível, mantendo cada card com pelo menos 240px e distribuindo o espaço restante automaticamente. Qual regra CSS atende melhor?",
+      "competency": "css_responsive",
+      "competencyLabel": "CSS Grid e layouts responsivos",
+      "options": [
+        {
+          "text": "grid-template-columns: repeat(4, 240px)",
+          "score": 0
+        },
+        {
+          "text": "grid-template-columns: repeat(auto-fit, minmax(240px, 1fr))",
+          "score": 2,
+          "level": "Iniciante",
+          "isCorrect": true
+        },
+        {
+          "text": "display: block; width: 960px",
+          "score": 0
+        },
+        {
+          "text": "grid-template-columns: 1fr 1fr 1fr 1fr; min-width: 960px",
+          "score": 0
+        }
+      ],
+      "explanation": "auto-fit e minmax permitem que a quantidade de colunas se ajuste ao espaço disponível, respeitando a largura mínima e distribuindo o espaço restante."
+    },
+    {
+      "id": 3,
+      "category": "JavaScript e React",
+      "level": "Iniciante",
+      "question": "Em um componente React, você precisa marcar uma tarefa como concluída dentro de um array mantido no estado. Qual abordagem preserva a imutabilidade do estado?",
+      "competency": "react_state",
+      "competencyLabel": "Estado e atualização imutável no React",
+      "options": [
+        {
+          "text": "Alterar diretamente o objeto da tarefa e manter a mesma referência do array",
+          "score": 0
+        },
+        {
+          "text": "Usar setTasks(tasks.push(updatedTask))",
+          "score": 0
+        },
+        {
+          "text": "Usar setTasks(current => current.map(task => task.id === id ? {...task, done: true} : task))",
+          "score": 2,
+          "level": "Iniciante",
+          "isCorrect": true
+        },
+        {
+          "text": "Atualizar apenas o texto exibido no DOM com querySelector",
+          "score": 0
+        }
+      ],
+      "explanation": "map cria um novo array e o spread cria um novo objeto para a tarefa alterada, permitindo que o React detecte a atualização de estado."
+    },
+    {
+      "id": 4,
+      "category": "Integração com APIs",
+      "level": "Intermediário",
+      "question": "Um componente React busca dados de uma API ao montar. O usuário pode sair da tela antes da resposta chegar. Qual prática evita que a requisição continue desnecessariamente?",
+      "competency": "api_integration",
+      "competencyLabel": "Consumo de APIs e ciclo de vida de requisições",
+      "options": [
+        {
+          "text": "Executar fetch sem controle e ignorar qualquer resposta posterior",
+          "score": 0
+        },
+        {
+          "text": "Criar um AbortController, passar seu signal ao fetch e chamar abort na limpeza do useEffect",
+          "score": 3,
+          "level": "Intermediário",
+          "isCorrect": true
+        },
+        {
+          "text": "Colocar a requisição dentro de um setInterval permanente",
+          "score": 0
+        },
+        {
+          "text": "Usar window.location.reload() ao desmontar o componente",
+          "score": 0
+        }
+      ],
+      "explanation": "AbortController permite cancelar a requisição e a função de limpeza do useEffect é o local adequado para interromper o trabalho ao desmontar ou reiniciar o efeito."
+    },
+    {
+      "id": 5,
+      "category": "Acessibilidade",
+      "level": "Intermediário",
+      "question": "Um botão contém somente um ícone de lixeira, sem texto visível. O que deve ser feito para que leitores de tela anunciem corretamente sua finalidade?",
+      "competency": "web_accessibility",
+      "competencyLabel": "Acessibilidade e identificação de controles",
+      "options": [
+        {
+          "text": "Adicionar um aria-label descritivo ao botão, como aria-label=\"Excluir item\"",
+          "score": 3,
+          "level": "Intermediário",
+          "isCorrect": true
+        },
+        {
+          "text": "Adicionar title apenas ao arquivo SVG e remover o botão",
+          "score": 0
+        },
+        {
+          "text": "Aumentar o tamanho do ícone para 32px",
+          "score": 0
+        },
+        {
+          "text": "Usar uma div com onClick sem papel ou nome acessível",
+          "score": 0
+        }
+      ],
+      "explanation": "O nome acessível comunica a finalidade do controle para tecnologias assistivas. Um aria-label descritivo é adequado para um botão somente com ícone."
+    },
+    {
+      "id": 6,
+      "category": "Performance de aplicações",
+      "level": "Intermediário",
+      "question": "Uma tela React precisa exibir uma lista com 20 mil registros e apresenta lentidão ao rolar. Qual técnica reduz o trabalho de renderização do navegador?",
+      "competency": "react_performance",
+      "competencyLabel": "Otimização de renderização no React",
+      "options": [
+        {
+          "text": "Renderizar todos os registros e esconder os excedentes com opacity: 0",
+          "score": 0
+        },
+        {
+          "text": "Duplicar os componentes para dividir a lista visualmente",
+          "score": 0
+        },
+        {
+          "text": "Aplicar virtualização, renderizando somente os itens visíveis e uma pequena área adjacente",
+          "score": 3,
+          "level": "Intermediário",
+          "isCorrect": true
+        },
+        {
+          "text": "Substituir todos os elementos por imagens estáticas",
+          "score": 0
+        }
+      ],
+      "explanation": "A virtualização mantém no DOM apenas os itens visíveis ou próximos da viewport, reduzindo o número de nós e o custo de renderização."
+    }
+  ]
+}

@@ -1,0 +1,541 @@
+[
+  {
+    "id": "data-iniciante-1",
+    "trackId": "dados",
+    "trackName": "Análise de dados",
+    "title": "Análise Exploratória e Limpeza de Dados de Vendas",
+    "level": "Iniciante",
+    "difficulty": "Iniciante",
+    "xpReward": 270,
+    "estimatedTime": "5-7 horas",
+    "briefing": "Realize o tratamento, limpeza e análise estatística de um conjunto de dados de transações comerciais utilizando Python e Pandas.",
+    "scenario": "Uma rede varejista acumulou bases de dados brutas repletas de valores nulos, inconsistências de formato e duplicatas.",
+    "objective": "Transformar dados brutos em insights acionáveis através de um notebook Jupyter estruturado.",
+    "prerequisites": [
+      "Python básico",
+      "Conceitos de estatística descritiva",
+      "Jupyter Notebook"
+    ],
+    "tools": [
+      "Python",
+      "Pandas",
+      "NumPy",
+      "Jupyter Notebook",
+      "Matplotlib"
+    ],
+    "steps": [
+      "Carregar o dataset bruto e inspecionar tipos de dados e valores ausentes.",
+      "Tratar duplicatas, padronizar formatos de data e imputar valores nulos de forma inteligente.",
+      "Calcular métricas de resumo (faturamento total, ticket médio, produtos mais vendidos).",
+      "Gerar gráficos descritivos para apresentação dos resultados."
+    ],
+    "requirements": [
+      "Código documentado passo a passo em Jupyter Notebook.",
+      "Uso eficiente de vetorização com Pandas/NumPy.",
+      "Conclusões de negócio claras fundamentadas nos dados."
+    ],
+    "deliverables": [
+      "Notebook Jupyter limpo e executável.",
+      "Dataset limpo exportado em formato CSV.",
+      "Resumo executivo com os principais insights."
+    ],
+    "evaluationCriteria": [
+      "Qualidade e rigor nas técnicas de limpeza de dados.",
+      "Clareza nas visualizações gráficas geradas.",
+      "Relevância dos insights de negócio extraídos."
+    ],
+    "extraChallenge": "Criar um mapa de calor (heatmap) de correlação entre as variáveis numéricas do dataset.",
+    "references": [
+      "Pandas Documentation",
+      "Python Data Science Handbook"
+    ],
+    "competencies": [
+      "data_quality_cleaning",
+      "statistics_outliers",
+      "pandas_groupby"
+    ]
+  },
+  {
+    "id": "data-iniciante-2",
+    "trackId": "dados",
+    "trackName": "Análise de dados",
+    "title": "Análise de Indicadores de RH e Rotatividade de Funcionários (Turnover)",
+    "level": "Iniciante",
+    "difficulty": "Iniciante",
+    "xpReward": 290,
+    "estimatedTime": "5-7 horas",
+    "briefing": "Analise uma base de dados de recursos humanos para identificar fatores correlacionados com a saída voluntária de funcionários da empresa.",
+    "scenario": "O departamento de RH percebeu aumento no turnover e precisa entender quais fatores (salário, tempo de casa, satisfação) mais influenciam as demissões.",
+    "objective": "Calcular taxas de rotatividade e comparar grupos através de visualizações estatísticas em Python.",
+    "prerequisites": [
+      "Python Pandas",
+      "Estatística descritiva (média, mediana)",
+      "Seaborn / Matplotlib"
+    ],
+    "tools": [
+      "Python",
+      "Pandas",
+      "Seaborn",
+      "Jupyter Notebook"
+    ],
+    "steps": [
+      "Carregar dataset de RH e tratar colunas categóricas e numéricas.",
+      "Calcular a taxa geral de turnover da empresa.",
+      "Agrupar dados por cargo e faixa salarial para identificar padrões de evasão.",
+      "Gerar gráficos comparativos (Boxplots e Barplots) evidenciando as diferenças entre colaboradores ativos e desligados."
+    ],
+    "requirements": [
+      "Análise estatística fundamentada.",
+      "Gráficos limpos e legíveis com títulos e rótulos adequados."
+    ],
+    "deliverables": [
+      "Jupyter Notebook documentado.",
+      "Relatório em Markdown com recomendações estratégicas para o RH."
+    ],
+    "evaluationCriteria": [
+      "Profundidade na interpretação dos dados de RH.",
+      "Qualidade visual dos gráficos Seaborn.",
+      "Acionabilidade das recomendações."
+    ],
+    "extraChallenge": "Calcular a correlação de Pearson entre satisfação no trabalho e permanência na empresa.",
+    "references": [
+      "Seaborn Gallery & Documentation",
+      "HR Analytics Best Practices"
+    ],
+    "competencies": [
+      "data_quality_cleaning",
+      "statistics_outliers"
+    ]
+  },
+  {
+    "id": "data-iniciante-3",
+    "trackId": "dados",
+    "trackName": "Análise de dados",
+    "title": "Consultas SQL Analíticas em Banco de Dados de E-commerce",
+    "level": "Iniciante",
+    "difficulty": "Iniciante",
+    "xpReward": 280,
+    "estimatedTime": "5-7 horas",
+    "briefing": "Escreva consultas SQL complexas para extrair métricas de desempenho comercial de um banco de dados relacional de e-commerce.",
+    "scenario": "A diretoria comercial precisa de respostas rápidas sobre faturamento mensal, clientes VIPs e produtos mais lucrativos.",
+    "objective": "Utilizar junções (JOINs), funções de agregação e subconsultas em SQL.",
+    "prerequisites": [
+      "SQL básico",
+      "JOINs (INNER, LEFT)",
+      "GROUP BY e HAVING"
+    ],
+    "tools": [
+      "SQLite / PostgreSQL",
+      "DBeaver ou Beekeeper Studio",
+      "SQL"
+    ],
+    "steps": [
+      "Explorar o esquema relacional (Clientes, Pedidos, Itens, Produtos).",
+      "Escrever query para calcular o faturamento total por mês (agrupando datas).",
+      "Escrever query para identificar os 10 clientes com maior volume de compras (TOP 10).",
+      "Escrever query utilizando `LEFT JOIN` para encontrar produtos que nunca foram vendidos."
+    ],
+    "requirements": [
+      "Queries eficientes e legíveis.",
+      "Uso correto de cláusulas de agregação e filtragem pós-agrupamento (`HAVING`)."
+    ],
+    "deliverables": [
+      "Arquivo `.sql` contendo todas as consultas estruturadas e comentadas.",
+      "Resultados exportados em CSV."
+    ],
+    "evaluationCriteria": [
+      "Exatidão nos resultados das queries.",
+      "Uso adequado de JOINs e funções de agregação.",
+      "Organização do script SQL."
+    ],
+    "extraChallenge": "Utilizar funções de janela (Window Functions como `ROW_NUMBER()` ou `RANK()`) para encontrar o produto mais vendido por categoria.",
+    "references": [
+      "SQL Window Functions Tutorial",
+      "PostgreSQL Documentation"
+    ],
+    "competencies": [
+      "sql_aggregation",
+      "sql_joins"
+    ]
+  },
+  {
+    "id": "data-iniciante-4",
+    "trackId": "dados",
+    "trackName": "Análise de dados",
+    "title": "Dashboard Executivo de Vendas em Power BI",
+    "level": "Iniciante",
+    "difficulty": "Iniciante",
+    "xpReward": 310,
+    "estimatedTime": "6-8 horas",
+    "briefing": "Crie um painel interativo executivo em Power BI conectando dados de vendas, filiais e produtos com filtros cruzados.",
+    "scenario": "Executivos precisam visualizar em tempo real o atingimento de metas de vendas por região e vendedor.",
+    "objective": "Modelar dados em estrela (Star Schema) e construir DAX básico para indicadores de negócio (KPIs).",
+    "prerequisites": [
+      "Conceitos de Modelagem de Dados",
+      "Noções de Power BI Desktop"
+    ],
+    "tools": [
+      "Power BI Desktop",
+      "Excel / CSV datasets",
+      "DAX"
+    ],
+    "steps": [
+      "Importar tabelas de fatos e dimensões para o Power BI.",
+      "Configurar relacionamentos corretos no modelo de dados (Star Schema).",
+      "Criar medidas DAX essenciais (Faturamento Total, Quantidade Vendida, Ticket Médio).",
+      "Desenvolver o layout do dashboard com cartões de KPI, gráficos de linha temporal e mapas geográficos."
+    ],
+    "requirements": [
+      "Modelo relacional sem relacionamentos ambíguos (muitos para muitos problemáticos).",
+      "Medidas DAX calculadas corretamente.",
+      "Visual limpio e alinhado aos padrões corporativos."
+    ],
+    "deliverables": [
+      "Arquivo `.pbix` do Power BI completo.",
+      "Capturas de tela das principais páginas do relatório."
+    ],
+    "evaluationCriteria": [
+      "Correção na modelagem dimensional.",
+      "Precisão nas fórmulas DAX.",
+      "Usabilidade e design do dashboard."
+    ],
+    "extraChallenge": "Criar uma medida DAX de variação percentual em relação ao mesmo período do ano anterior (YoY).",
+    "references": [
+      "Microsoft Power BI Documentation",
+      "The Definitive Guide to DAX"
+    ],
+    "competencies": [
+      "data_visualization",
+      "sql_aggregation"
+    ]
+  },
+  {
+    "id": "data-iniciante-5",
+    "trackId": "dados",
+    "trackName": "Análise de dados",
+    "title": "Análise de Sentimento e Frequência de Palavras em Avaliações de Clientes",
+    "level": "Iniciante",
+    "difficulty": "Iniciante",
+    "xpReward": 300,
+    "estimatedTime": "6-8 horas",
+    "briefing": "Processe um dataset de comentários de clientes em um e-commerce para extrair palavras mais frequentes e avaliar a proporção de avaliações positivas e negativas.",
+    "scenario": "O time de atendimento ao cliente quer entender os principais elogios e reclamações dos consumidores a partir de milhares de reviews de texto.",
+    "objective": "Realizar limpeza de texto (NLP básico), contagem de frequências e geração de gráficos de palavras.",
+    "prerequisites": [
+      "Python Pandas",
+      "Manipulação de strings em Python",
+      "Matplotlib"
+    ],
+    "tools": [
+      "Python",
+      "Pandas",
+      "Matplotlib",
+      "Jupyter Notebook"
+    ],
+    "steps": [
+      "Carregar dataset contendo avaliações de texto e notas de 1 a 5 estrelas.",
+      "Realizar limpeza de texto (remover pontuações, converter para minúsculas e retirar stop words).",
+      "Contar as palavras mais frequentes nas avaliações positivas (5 estrelas) vs negativas (1 estrela).",
+      "Gerar gráficos de barras com as palavras de maior ocorrência."
+    ],
+    "requirements": [
+      "Tratamento correto de valores nulos em colunas de texto.",
+      "Remoção eficaz de stop words em português.",
+      "Gráficos claros."
+    ],
+    "deliverables": [
+      "Jupyter Notebook executável.",
+      "Relatório com os principais insights de voz do cliente."
+    ],
+    "evaluationCriteria": [
+      "Qualidade no pré-processamento de texto.",
+      "Relevância dos padrões identificados.",
+      "Organização do código."
+    ],
+    "extraChallenge": "Gerar uma nuvem de palavras (WordCloud) utilizando a biblioteca `wordcloud` em Python.",
+    "references": [
+      "Python String Methods",
+      "Text Preprocessing in Data Science"
+    ],
+    "competencies": [
+      "data_quality_cleaning",
+      "data_visualization"
+    ]
+  },
+  {
+    "id": "data-intermediario-1",
+    "trackId": "dados",
+    "trackName": "Análise de dados",
+    "title": "Pipeline ETL Automatizado e Previsão de Churn",
+    "level": "Intermediário",
+    "difficulty": "Intermediário",
+    "xpReward": 460,
+    "estimatedTime": "12-16 horas",
+    "briefing": "Construa um pipeline ETL em Python para ingestão de dados transacionais e treine um modelo preditivo de evasão de clientes (Churn).",
+    "scenario": "Empresas de assinatura precisam antecipar quais clientes têm maior probabilidade de cancelamento para atuar preventivamente.",
+    "objective": "Automatizar o fluxo de transformação de dados e implementar um modelo de machine learning interpretável.",
+    "prerequisites": [
+      "Python avançado",
+      "Scikit-Learn",
+      "Engenharia de features",
+      "Testes com Pytest"
+    ],
+    "tools": [
+      "Python",
+      "Pandas",
+      "Scikit-Learn",
+      "SQL",
+      "Pytest",
+      "Docker"
+    ],
+    "steps": [
+      "Desenvolver script ETL modular para extração, transformação e carga em base relacional.",
+      "Engenharia de features (criação de variáveis preditivas a partir do histórico de uso).",
+      "Treinar e avaliar modelos de classificação (Regressão Logística ou Random Forest).",
+      "Documentar métricas de performance (Acurácia, Precision, Recall, ROC-AUC)."
+    ],
+    "requirements": [
+      "Pipeline modularizado com funções puras e testáveis.",
+      "Validação cruzada e tratamento de desbalanceamento de classes.",
+      "Testes automatizados com Pytest para validação das transformações."
+    ],
+    "deliverables": [
+      "Código-fonte modular do pipeline ETL e modelagem.",
+      "Relatório de desempenho do modelo preditivo.",
+      "Guia de execução reprodutível no README."
+    ],
+    "evaluationCriteria": [
+      "Organização modular e boas práticas de engenharia de dados.",
+      "Rigores estatísticos na avaliação do modelo.",
+      "Qualidade da documentação técnica."
+    ],
+    "extraChallenge": "Calcular a importância das features (Feature Importance) do modelo para explicar quais fatores mais impulsionam o churn.",
+    "references": [
+      "Scikit-Learn User Guide",
+      "Designing Data-Intensive Applications"
+    ],
+    "competencies": [
+      "data_quality_cleaning",
+      "data_imbalance_metrics",
+      "pandas_groupby"
+    ]
+  },
+  {
+    "id": "data-intermediario-2",
+    "trackId": "dados",
+    "trackName": "Análise de dados",
+    "title": "Modelagem Dimensional e Data Warehouse com PostgreSQL e Python",
+    "level": "Intermediário",
+    "difficulty": "Intermediário",
+    "xpReward": 480,
+    "estimatedTime": "12-15 horas",
+    "briefing": "Modele e construa um Data Warehouse utilizando PostgreSQL, populando tabelas fato e dimensão a partir de arquivos CSV brutos com scripts em Python.",
+    "scenario": "O volume de dados analíticos cresceu e o banco transacional começou a ficar lento. A empresa precisa separar as operações em um Data Warehouse dedicado.",
+    "objective": "Implementar modelagem dimensional (Star Schema) e automatizar cargas incrementais.",
+    "prerequisites": [
+      "Modelagem Dimensional (Kimball)",
+      "SQL Avançado",
+      "Pandas to_sql"
+    ],
+    "tools": [
+      "PostgreSQL",
+      "Python",
+      "Pandas",
+      "SQLAlchemy",
+      "Docker"
+    ],
+    "steps": [
+      "Projetar o modelo estrela contendo Dimensão Tempo, Dimensão Cliente, Dimensão Produto e Tabela Fato Vendas.",
+      "Criar as tabelas no PostgreSQL utilizando DDL.",
+      "Escrever script Python que lê dados brutos, aplica limpeza e popula as dimensões gerando chaves substitutas (surrogate keys).",
+      "Popular a tabela fato referenciando as chaves dimensionais corretas."
+    ],
+    "requirements": [
+      "Integridade referencial garantida entre Fato e Dimensões.",
+      "Scripts de carga idempotentes e executáveis via Docker Compose."
+    ],
+    "deliverables": [
+      "Script DDL de criação do Data Warehouse.",
+      "Scripts Python de carga ETL.",
+      "Diagrama entidade-relacionamento (DER)."
+    ],
+    "evaluationCriteria": [
+      "Qualidade na modelagem dimensional Kimball.",
+      "Eficiência e limpeza dos scripts de carga.",
+      "Organização do repositório."
+    ],
+    "extraChallenge": "Implementar uma Dimensão de Tipo 2 (Slowly Changing Dimension Type 2) para rastrear histórico de alterações de endereços de clientes.",
+    "references": [
+      "The Data Warehouse Toolkit (Ralph Kimball)",
+      "PostgreSQL Documentation"
+    ],
+    "competencies": [
+      "sql_joins",
+      "sql_aggregation"
+    ]
+  },
+  {
+    "id": "data-intermediario-3",
+    "trackId": "dados",
+    "trackName": "Análise de dados",
+    "title": "Análise de Séries Temporais e Previsão de Demanda de Estoque",
+    "level": "Intermediário",
+    "difficulty": "Intermediário",
+    "xpReward": 470,
+    "estimatedTime": "10-14 horas",
+    "briefing": "Analise o histórico temporal de vendas de produtos e aplique técnicas de suavização exponencial ou modelos ARIMA/Prophet para prever a demanda futura.",
+    "scenario": "Evitar rupturas de estoque ou excesso de mercadorias paradas exige previsão acurada da demanda com base em sazonalidade histórica.",
+    "objective": "Decompor séries temporais em tendência, sazonalidade e ruído, e gerar projeções futuras.",
+    "prerequisites": [
+      "Estatística de Séries Temporais",
+      "Pandas datetime",
+      "Matplotlib / Statsmodels"
+    ],
+    "tools": [
+      "Python",
+      "Pandas",
+      "Statsmodels / Prophet",
+      "Matplotlib",
+      "Jupyter Notebook"
+    ],
+    "steps": [
+      "Carregar série temporal de vendas diárias e converter índices para formato datetime.",
+      "Decompor a série em Tendência, Sazonalidade e Resíduos.",
+      "Testar estacionaridade da série (Teste Dickey-Fuller Aumentado).",
+      "Ajustar modelo de previsão e plotar o gráfico comparando valores reais vs projetados."
+    ],
+    "requirements": [
+      "Análise correta da sazonalidade.",
+      "Gráficos de decomposição claros.",
+      "Métricas de erro calculadas (RMSE ou MAE)."
+    ],
+    "deliverables": [
+      "Jupyter Notebook documentado.",
+      "Relatório com projeção de demanda para os próximos 3 meses."
+    ],
+    "evaluationCriteria": [
+      "Rigor estatístico na análise temporal.",
+      "Qualidade das visualizações gráficas.",
+      "Interpretação prática da projeção."
+    ],
+    "extraChallenge": "Adicionar regressores externos (como feriados e dias de promoção) ao modelo preditivo.",
+    "references": [
+      "Forecasting: Principles and Practice (Hyndman)",
+      "Statsmodels Time Series Analysis"
+    ],
+    "competencies": [
+      "statistics_outliers",
+      "data_visualization"
+    ]
+  },
+  {
+    "id": "data-intermediario-4",
+    "trackId": "dados",
+    "trackName": "Análise de dados",
+    "title": "Segmentação de Clientes (Clustering / RFM Analysis)",
+    "level": "Intermediário",
+    "difficulty": "Intermediário",
+    "xpReward": 490,
+    "estimatedTime": "12-15 horas",
+    "briefing": "Execute uma análise RFM (Recência, Frequência e Monetário) e aplique o algoritmo de agrupamento K-Means para segmentar clientes de um e-commerce.",
+    "scenario": "O time de marketing precisa criar campanhas direcionadas para clientes VIPs, clientes em risco de churn e novos compradores.",
+    "objective": "Calcular métricas RFM, padronizar dados e clusterizar clientes utilizando Machine Learning não supervisionado.",
+    "prerequisites": [
+      "Análise RFM",
+      "K-Means Clustering",
+      "Scikit-Learn",
+      "StandardScaler"
+    ],
+    "tools": [
+      "Python",
+      "Pandas",
+      "Scikit-Learn",
+      "Seaborn",
+      "Jupyter Notebook"
+    ],
+    "steps": [
+      "Calcular as métricas de Recência (dias desde a última compra), Frequência (total de pedidos) e Monetário (valor total gasto) para cada cliente.",
+      "Normalizar as variáveis utilizando StandardScaler.",
+      "Aplicar o método do cotovelo (Elbow Method) para determinar o número ideal de clusters K.",
+      "Executar o K-Means e interpretar os perfis de cada cluster gerado."
+    ],
+    "requirements": [
+      "Cálculo correto das métricas RFM.",
+      "Uso justificado do número de clusters K.",
+      "Perfil analítico detalhado para cada segmento encontrado."
+    ],
+    "deliverables": [
+      "Jupyter Notebook completo com gráficos de clusters.",
+      "Relatório executivo com estratégias de marketing para cada segmento."
+    ],
+    "evaluationCriteria": [
+      "Rigor metodológico na análise RFM e clusterização.",
+      "Interpretação de negócio dos clusters.",
+      "Organização e limpeza do código."
+    ],
+    "extraChallenge": "Visualizar os clusters em 2D utilizando a técnica de redução de dimensionalidade PCA (Principal Component Analysis).",
+    "references": [
+      "Scikit-Learn Clustering Guide",
+      "RFM Customer Segmentation Best Practices"
+    ],
+    "competencies": [
+      "statistics_outliers",
+      "pandas_groupby",
+      "data_visualization"
+    ]
+  },
+  {
+    "id": "data-intermediario-5",
+    "trackId": "dados",
+    "trackName": "Análise de dados",
+    "title": "Dashboard Analítico Completo em Python com Streamlit",
+    "level": "Intermediário",
+    "difficulty": "Intermediário",
+    "xpReward": 510,
+    "estimatedTime": "12-16 horas",
+    "briefing": "Desenvolva uma aplicação web interativa de dashboard de dados utilizando Streamlit e Pandas, permitindo upload de arquivos CSV e filtros dinâmicos.",
+    "scenario": "Analistas de dados precisam compartilhar relatórios interativos com clientes sem depender de ferramentas pagas de BI.",
+    "objective": "Criar um app web interativo em Python puro utilizando Streamlit.",
+    "prerequisites": [
+      "Python intermediário",
+      "Streamlit framework",
+      "Pandas e Plotly"
+    ],
+    "tools": [
+      "Python",
+      "Streamlit",
+      "Pandas",
+      "Plotly",
+      "GitHub / Streamlit Cloud"
+    ],
+    "steps": [
+      "Configurar o script principal em Streamlit com título e barra lateral (sidebar) de filtros.",
+      "Permitir que o usuário faça upload de seu próprio arquivo CSV ou utilize um dataset padrão.",
+      "Desenvolver gráficos interativos utilizando Plotly (gráficos de dispersão, barras e linhas).",
+      "Exibir tabelas filtradas com métricas de resumo em tempo real."
+    ],
+    "requirements": [
+      "Aplicação funcional e responsiva.",
+      "Tratamento de erros para arquivos CSV malformados.",
+      "Deploy gratuito demonstrado no Streamlit Community Cloud."
+    ],
+    "deliverables": [
+      "Repositório GitHub com o app Streamlit (`app.py`).",
+      "Link da aplicação online em funcionamento."
+    ],
+    "evaluationCriteria": [
+      "Usabilidade e interatividade do dashboard.",
+      "Qualidade dos gráficos Plotly integrados.",
+      "Robustez no tratamento de dados enviados pelo usuário."
+    ],
+    "extraChallenge": "Adicionar funcionalidade de download dos dados filtrados diretamente pelo app web.",
+    "references": [
+      "Streamlit Documentation",
+      "Plotly Python Graphing Library"
+    ],
+    "competencies": [
+      "data_visualization",
+      "pandas_groupby"
+    ]
+  }
+]

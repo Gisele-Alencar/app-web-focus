@@ -1,0 +1,546 @@
+[
+  {
+    "id": "be-iniciante-1",
+    "trackId": "backend",
+    "trackName": "Back-end",
+    "title": "API RESTful de Gerenciamento de Tarefas com Validação Zod",
+    "level": "Iniciante",
+    "difficulty": "Iniciante",
+    "xpReward": 280,
+    "estimatedTime": "5-7 horas",
+    "briefing": "Construa uma API REST robusta em Node.js com persistência em memória/banco e validação estrita de payloads.",
+    "scenario": "Um aplicativo de produtividade precisa de um microsserviço de backend confiável para gerenciar o ciclo de vida de tarefas de usuários.",
+    "objective": "Desenvolver endpoints CRUD seguros com tratamento centralizado de erros e testes automatizados.",
+    "prerequisites": [
+      "Node.js básico",
+      "Express.js",
+      "TypeScript",
+      "Conceitos de REST"
+    ],
+    "tools": [
+      "Node.js",
+      "TypeScript",
+      "Express.js",
+      "Zod",
+      "Vitest"
+    ],
+    "steps": [
+      "Configurar servidor Express com TypeScript e rotas modulares.",
+      "Implementar validação de entrada de dados utilizando esquemas Zod.",
+      "Criar controladores para operações de criação, leitura, atualização e remoção.",
+      "Escrever testes de integração para garantir estabilidade dos endpoints."
+    ],
+    "requirements": [
+      "Tratamento padronizado de erros HTTP (400, 404, 500).",
+      "Validação rigorosa de todos os campos obrigatórios na entrada.",
+      "Suíte de testes cobrindo os principais fluxos da API."
+    ],
+    "deliverables": [
+      "Código-fonte estruturado no GitHub.",
+      "Coleção de requisições exportada (Postman / Insomnia) ou testes automatizados.",
+      "Documentação dos endpoints no README."
+    ],
+    "evaluationCriteria": [
+      "Validação correta e segura nas fronteiras da API.",
+      "Arquitetura limpa e separação de responsabilidades.",
+      "Cobertura e eficácia dos testes."
+    ],
+    "extraChallenge": "Adicionar paginação e ordenação na listagem de tarefas.",
+    "references": [
+      "Express.js Production Best Practices",
+      "Zod Documentation"
+    ],
+    "competencies": [
+      "api_validation_security",
+      "api_error_handling"
+    ]
+  },
+  {
+    "id": "be-iniciante-2",
+    "trackId": "backend",
+    "trackName": "Back-end",
+    "title": "API de Catálogo de Produtos com Banco SQLite e Consultas SQL",
+    "level": "Iniciante",
+    "difficulty": "Iniciante",
+    "xpReward": 300,
+    "estimatedTime": "6-8 horas",
+    "briefing": "Desenvolva uma API backend conectada a um banco de dados relacional SQLite para gerenciamento de um catálogo de produtos com filtros e buscas SQL.",
+    "scenario": "Uma loja de bairro precisa digitalizar seu estoque utilizando um banco de dados leve e integrado.",
+    "objective": "Escrever comandos SQL puras ou via query builder para realizar inserções, buscas com WHERE e atualizações.",
+    "prerequisites": [
+      "SQL básico",
+      "Node.js",
+      "sqlite3 / better-sqlite3"
+    ],
+    "tools": [
+      "Node.js",
+      "TypeScript",
+      "Express",
+      "SQLite",
+      "Zod"
+    ],
+    "steps": [
+      "Criar o arquivo de banco SQLite e definir a tabela de produtos (id, nome, preço, categoria, estoque).",
+      "Implementar rotas para cadastrar produtos.",
+      "Criar rota de busca com filtro opcional por faixa de preço e categoria utilizando parâmetros SQL.",
+      "Adicionar rota de atualização de estoque."
+    ],
+    "requirements": [
+      "Consultas SQL seguras contra SQL Injection (utilizando parâmetros vinculados).",
+      "Tratamento de produtos não encontrados (404)."
+    ],
+    "deliverables": [
+      "Repositório GitHub com script de migração do banco.",
+      "Documentação da API no README."
+    ],
+    "evaluationCriteria": [
+      "Uso correto de parâmetros SQL seguros.",
+      "Modelagem limpa da tabela.",
+      "Funcionamento correto dos filtros."
+    ],
+    "extraChallenge": "Adicionar uma tabela de categorias e um relacionamento Foreign Key com a tabela de produtos.",
+    "references": [
+      "SQLite Documentation",
+      "Node SQLite Best Practices"
+    ],
+    "competencies": [
+      "relational_modeling",
+      "sql_crud"
+    ]
+  },
+  {
+    "id": "be-iniciante-3",
+    "trackId": "backend",
+    "trackName": "Back-end",
+    "title": "Sistema de Autenticação JWT com Registro e Login de Usuários",
+    "level": "Iniciante",
+    "difficulty": "Iniciante",
+    "xpReward": 320,
+    "estimatedTime": "6-8 horas",
+    "briefing": "Implemente um sistema completo de cadastro de usuários com hash de senha seguro (bcrypt) e emissão de tokens JWT para rotas protegidas.",
+    "scenario": "Uma aplicação web precisa proteger suas rotas de API para que apenas usuários autenticados possam acessar seus dados pessoais.",
+    "objective": "Realizar hash de senhas com bcrypt, emitir e verificar tokens JSON Web Token (JWT) via middleware.",
+    "prerequisites": [
+      "Conceitos de Hash e Salt",
+      "JWT",
+      "Express Middlewares"
+    ],
+    "tools": [
+      "Node.js",
+      "TypeScript",
+      "Express",
+      "Bcrypt",
+      "jsonwebtoken",
+      "Zod"
+    ],
+    "steps": [
+      "Criar modelo de usuário com campos email e senha hashada.",
+      "Implementar endpoint de registro (signup) com validação de força de senha.",
+      "Implementar endpoint de login (signin) que valida o hash e retorna um token JWT.",
+      "Criar middleware de proteção de rotas que verifica o token Bearer enviado no header."
+    ],
+    "requirements": [
+      "Nenhuma senha salva em texto plano (uso estrito de bcrypt).",
+      "Middleware de autenticação rejeitando tokens inválidos ou expirados (401)."
+    ],
+    "deliverables": [
+      "Código-fonte no GitHub.",
+      "Guia de testes das rotas protegidas."
+    ],
+    "evaluationCriteria": [
+      "Segurança no armazenamento de senhas.",
+      "Implementação correta do middleware JWT.",
+      "Tratamento de erros de autenticação."
+    ],
+    "extraChallenge": "Implementar rota de alteração de senha autenticada.",
+    "references": [
+      "JWT.io Introduction",
+      "Bcrypt NPM Documentation"
+    ],
+    "competencies": [
+      "api_validation_security",
+      "api_error_handling"
+    ]
+  },
+  {
+    "id": "be-iniciante-4",
+    "trackId": "backend",
+    "trackName": "Back-end",
+    "title": "API de Gestão de Despesas Pessoais com Agrupamento Estatístico (SQL)",
+    "level": "Iniciante",
+    "difficulty": "Iniciante",
+    "xpReward": 310,
+    "estimatedTime": "6-8 horas",
+    "briefing": "Construa uma API backend que registra despesas financeiras e retorna relatórios estatísticos agrupados por categoria utilizando funções de agregação SQL.",
+    "scenario": "Usuários querem controlar seus gastos mensais e visualizar totais por categoria (Alimentação, Transporte, Lazer).",
+    "objective": "Escrever queries SQL com `GROUP BY`, `SUM` e `AVG` para fornecer relatórios financeiros.",
+    "prerequisites": [
+      "SQL Agregações (SUM, AVG, GROUP BY)",
+      "Express.js",
+      "TypeScript"
+    ],
+    "tools": [
+      "Node.js",
+      "TypeScript",
+      "Express",
+      "SQLite",
+      "Zod"
+    ],
+    "steps": [
+      "Criar tabela de transações financeiras (id, descricao, valor, categoria, data, usuario_id).",
+      "Implementar rotas para registrar despesas e listar histórico.",
+      "Criar endpoint analítico que retorna o somatório de gastos agrupado por categoria utilizando SQL `GROUP BY`.",
+      "Adicionar validação de valores monetários positivos."
+    ],
+    "requirements": [
+      "Agregações calculadas diretamente no banco de dados via SQL.",
+      "Validação rigorosa de formatos de data e valores numéricos."
+    ],
+    "deliverables": [
+      "Repositório GitHub com código estruturado.",
+      "Exemplos de requisições no README."
+    ],
+    "evaluationCriteria": [
+      "Uso eficiente de funções de agregação SQL.",
+      "Organização de rotas e controllers.",
+      "Validação de dados."
+    ],
+    "extraChallenge": "Adicionar filtro por período de datas (data inicial e data final).",
+    "references": [
+      "SQL GROUP BY & Aggregations MDN/W3Schools",
+      "Node SQLite Guide"
+    ],
+    "competencies": [
+      "sql_aggregation",
+      "sql_crud"
+    ]
+  },
+  {
+    "id": "be-iniciante-5",
+    "trackId": "backend",
+    "trackName": "Back-end",
+    "title": "Microsserviço de Envio de E-mails Simulados com Fila em Memória",
+    "level": "Iniciante",
+    "difficulty": "Iniciante",
+    "xpReward": 290,
+    "estimatedTime": "5-7 horas",
+    "briefing": "Desenvolva uma API que enfileira tarefas de envio de e-mail de boas-vindas e as processa de forma assíncrona em segundo plano.",
+    "scenario": "Para não travar a resposta HTTP principal do cadastro de usuários, o envio de e-mails deve ocorrer em background de forma assíncrona.",
+    "objective": "Simular processamento em fila assíncrona em memória em Node.js.",
+    "prerequisites": [
+      "JavaScript assíncrono (Event Loop)",
+      "Promises",
+      "SetTimeout / Event Emitters"
+    ],
+    "tools": [
+      "Node.js",
+      "TypeScript",
+      "Express",
+      "EventEmitter"
+    ],
+    "steps": [
+      "Criar rota de cadastro que dispara um evento de boas-vindas.",
+      "Implementar um EventEmitter ou fila simulada que processa o envio do e-mail com atraso simulado (2 segundos).",
+      "Registrar logs de sucesso ou falha do envio no console.",
+      "Retornar resposta de sucesso imediata ao cliente sem aguardar o término do e-mail."
+    ],
+    "requirements": [
+      "Resposta HTTP rápida (não bloqueante).",
+      "Processamento assíncrono demonstrado via logs no terminal."
+    ],
+    "deliverables": [
+      "Código-fonte GitHub.",
+      "Documentação de execução."
+    ],
+    "evaluationCriteria": [
+      "Compreensão do modelo assíncrono do Node.js.",
+      "Limpeza na arquitetura de eventos.",
+      "Tratamento de logs."
+    ],
+    "extraChallenge": "Adicionar mecanismo de retry (tentativas automáticas) em caso de falha no envio simulado.",
+    "references": [
+      "Node.js Event Emitter Documentation",
+      "Asynchronous Patterns in Node.js"
+    ],
+    "competencies": [
+      "api_error_handling",
+      "relational_modeling"
+    ]
+  },
+  {
+    "id": "be-intermediario-1",
+    "trackId": "backend",
+    "trackName": "Back-end",
+    "title": "API Multi-Tenant com RBAC e Trilha de Auditoria",
+    "level": "Intermediário",
+    "difficulty": "Intermediário",
+    "xpReward": 480,
+    "estimatedTime": "12-16 horas",
+    "briefing": "Desenvolva uma arquitetura de backend segura com controle de acesso baseado em papéis (RBAC) e isolamento por inquilino (Tenant).",
+    "scenario": "Plataformas SaaS corporativas exigem isolamento estrito de dados entre clientes e permissões granulares para administradores.",
+    "objective": "Implementar autenticação baseada em tokens, controle de permissões por rota e registro imutável de auditoria.",
+    "prerequisites": [
+      "PostgreSQL avançado",
+      "Docker",
+      "JWT e RBAC",
+      "Middlewares Express"
+    ],
+    "tools": [
+      "Node.js",
+      "TypeScript",
+      "Express.js",
+      "PostgreSQL",
+      "Docker",
+      "JWT"
+    ],
+    "steps": [
+      "Modelar o esquema relacional para Tenants, Usuários, Papéis e Logs de Auditoria.",
+      "Desenvolver middleware de verificação de token JWT e permissões granulares.",
+      "Garantir isolamento de consultas por tenant_id em todas as operações.",
+      "Conteinerizar a aplicação e o banco de dados com Docker Compose."
+    ],
+    "requirements": [
+      "Prevenção contra vazamento de dados entre tenants (IDOR).",
+      "Logs de auditoria registrando quem fez o quê e quando.",
+      "Configuração pronta para subir com `docker compose up`."
+    ],
+    "deliverables": [
+      "Repositório GitHub completo com Dockerfile e docker-compose.yml.",
+      "Script de migração de banco de dados.",
+      "Guia de configuração e testes de segurança no README."
+    ],
+    "evaluationCriteria": [
+      "Rigor no controle de acesso e segurança das rotas.",
+      "Modelagem de dados limpa e eficiente.",
+      "Facilidade de execução via Docker."
+    ],
+    "extraChallenge": "Implementar testes de integração automatizados verificando que um tenant não consegue ler dados de outro.",
+    "references": [
+      "OWASP API Security Top 10",
+      "PostgreSQL Multi-Tenant Guide"
+    ],
+    "competencies": [
+      "relational_modeling",
+      "api_validation_security",
+      "sql_joins"
+    ]
+  },
+  {
+    "id": "be-intermediario-2",
+    "trackId": "backend",
+    "trackName": "Back-end",
+    "title": "Sistema de Rate Limiting Avançado e Proteção contra Força Bruta em API",
+    "level": "Intermediário",
+    "difficulty": "Intermediário",
+    "xpReward": 460,
+    "estimatedTime": "10-14 horas",
+    "briefing": "Construa um middleware customizado de Rate Limiting utilizando Redis (ou em memória estruturada) para proteger endpoints sensíveis de autenticação contra força bruta.",
+    "scenario": "A API de login sofreu tentativas automatizadas de adivinhação de senhas. É preciso limitar requisições por IP e por usuário.",
+    "objective": "Implementar algoritmo de janela deslizante (sliding window) ou token bucket para controle de taxa de requisições.",
+    "prerequisites": [
+      "Conceitos de Redis ou armazenamento em memória",
+      "Algoritmos de controle de tráfego",
+      "Middlewares Express"
+    ],
+    "tools": [
+      "Node.js",
+      "TypeScript",
+      "Express",
+      "Redis (ou Map em memória otimizado)",
+      "Vitest"
+    ],
+    "steps": [
+      "Criar middleware que intercepta requisições de login e verifica contador de tentativas por IP.",
+      "Bloquear temporariamente (status 429 Too Many Requests) IPs que excedam 5 tentativas em 1 minuto.",
+      "Adicionar cabeçalhos de resposta padrão (`Retry-After`, `X-RateLimit-Remaining`).",
+      "Escrever testes unitários simulando disparos em massa."
+    ],
+    "requirements": [
+      "Controle preciso de janela de tempo.",
+      "Respostas HTTP padronizadas com 429.",
+      "Testes automatizados cobrindo cenários de estouro de limite."
+    ],
+    "deliverables": [
+      "Repositório GitHub com código modular.",
+      "Suíte de testes automatizados."
+    ],
+    "evaluationCriteria": [
+      "Robustez e precisão do algoritmo de rate limiting.",
+      "Qualidade dos testes unitários.",
+      "Tratamento adequado de headers HTTP."
+    ],
+    "extraChallenge": "Implementar banimento temporário (blacklist) automático de IPs reincidentes.",
+    "references": [
+      "OWASP Rate Limiting Best Practices",
+      "Redis Sliding Window Rate Limiter"
+    ],
+    "competencies": [
+      "api_validation_security",
+      "api_error_handling"
+    ]
+  },
+  {
+    "id": "be-intermediario-3",
+    "trackId": "backend",
+    "trackName": "Back-end",
+    "title": "API de Processamento de Pagamentos Simulados com Transações ACID e Webhooks",
+    "level": "Intermediário",
+    "difficulty": "Intermediário",
+    "xpReward": 500,
+    "estimatedTime": "12-15 horas",
+    "briefing": "Desenvolva um microsserviço de pedidos e pagamentos que utiliza transações ACID em banco relacional e simula o disparo de webhooks de confirmação.",
+    "scenario": "Plataformas de e-commerce precisam garantir que o estoque seja baixado apenas se o pagamento for confirmado com sucesso na transação.",
+    "objective": "Garantir consistência atômica entre criação de pedido, baixa de estoque e registro de pagamento.",
+    "prerequisites": [
+      "Transações ACID em SQL",
+      "Conceitos de Webhooks",
+      "PostgreSQL / SQLite transacional"
+    ],
+    "tools": [
+      "Node.js",
+      "TypeScript",
+      "Express",
+      "PostgreSQL",
+      "Zod",
+      "Axios"
+    ],
+    "steps": [
+      "Modelar tabelas de Pedidos, Itens, Estoque e Pagamentos.",
+      "Implementar rota de checkout utilizando transações de banco (BEGIN, COMMIT, ROLLBACK).",
+      "Simular integração com gateway de pagamento externo.",
+      "Desenvolver endpoint de recebimento de webhook para atualizar o status do pedido de forma assíncrona."
+    ],
+    "requirements": [
+      "Rollback automático caso o estoque seja insuficiente durante o pagamento.",
+      "Validação de assinatura ou segurança no webhook simulado.",
+      "Tratamento de concorrência."
+    ],
+    "deliverables": [
+      "Código-fonte completo no GitHub.",
+      "Script de migração SQL."
+    ],
+    "evaluationCriteria": [
+      "Uso correto de transações ACID.",
+      "Resiliência e tratamento de falhas.",
+      "Qualidade da modelagem relacional."
+    ],
+    "extraChallenge": "Implementar mecanismo de idempotência para evitar dupla cobrança em requisições repetidas.",
+    "references": [
+      "PostgreSQL Transactions Guide",
+      "Stripe Webhook Best Practices"
+    ],
+    "competencies": [
+      "database_transactions",
+      "api_error_handling"
+    ]
+  },
+  {
+    "id": "be-intermediario-4",
+    "trackId": "backend",
+    "trackName": "Back-end",
+    "title": "API de Upload e Processamento de Imagens Assíncrono com Sharp e Docker",
+    "level": "Intermediário",
+    "difficulty": "Intermediário",
+    "xpReward": 470,
+    "estimatedTime": "10-14 horas",
+    "briefing": "Construa uma API backend que recebe uploads de imagens, valida tipos/tamanhos e redimensiona em background utilizando Sharp e processamento assíncrono.",
+    "scenario": "Redes sociais e portais de mídia precisam redimensionar avatares e fotos de capa instantaneamente para economizar largura de banda.",
+    "objective": "Gerenciar multipart/form-data com Multer, processar imagens com Sharp e conteinerizar a aplicação.",
+    "prerequisites": [
+      "Multer / Multipart uploads",
+      "Processamento de imagens",
+      "Docker"
+    ],
+    "tools": [
+      "Node.js",
+      "TypeScript",
+      "Express",
+      "Multer",
+      "Sharp",
+      "Docker"
+    ],
+    "steps": [
+      "Configurar o Multer para receber arquivos temporários com validação estrita de mime-type (apenas JPEG/PNG).",
+      "Processar a imagem recebida utilizando Sharp para gerar versões em miniatura (thumbnail) e alta resolução.",
+      "Salvar os arquivos processados em diretório organizado.",
+      "Conteinerizar a aplicação com Docker garantindo instalação correta das dependências nativas do Sharp."
+    ],
+    "requirements": [
+      "Rejeição imediata de arquivos maliciosos ou fora do tamanho permitido.",
+      "Geração correta de miniaturas.",
+      "Dockerfile otimizado."
+    ],
+    "deliverables": [
+      "Repositório GitHub com Dockerfile.",
+      "Documentação de testes de upload."
+    ],
+    "evaluationCriteria": [
+      "Segurança no tratamento de uploads (prevenção de execução de arquivos maliciosos).",
+      "Qualidade do processamento de imagens.",
+      "Configuração Docker."
+    ],
+    "extraChallenge": "Integrar o armazenamento local simulado com upload direto para AWS S3 (ou MinIO).",
+    "references": [
+      "Multer Documentation",
+      "Sharp Image Processing Library"
+    ],
+    "competencies": [
+      "api_error_handling",
+      "relational_modeling"
+    ]
+  },
+  {
+    "id": "be-intermediario-5",
+    "trackId": "backend",
+    "trackName": "Back-end",
+    "title": "API de Chat em Tempo Real com WebSockets (Socket.io) e Salas",
+    "level": "Intermediário",
+    "difficulty": "Intermediário",
+    "xpReward": 490,
+    "estimatedTime": "12-15 horas",
+    "briefing": "Desenvolva um servidor WebSocket em Node.js capaz de gerenciar conexões persistentes, salas de chat temáticas e histórico de mensagens em banco.",
+    "scenario": "Comunidades online exigem salas de bate-papo em tempo real com entrega instantânea de mensagens e suporte a múltiplos usuários.",
+    "objective": "Implementar comunicação bidirecional em tempo real com Socket.io e persistência de mensagens.",
+    "prerequisites": [
+      "Protocolo WebSocket",
+      "Socket.io",
+      "Event-driven programming"
+    ],
+    "tools": [
+      "Node.js",
+      "TypeScript",
+      "Express",
+      "Socket.io",
+      "SQLite"
+    ],
+    "steps": [
+      "Configurar servidor HTTP com Express e acoplar a instância do Socket.io.",
+      "Implementar eventos de conexão, entrada em salas (join room), envio de mensagens e desconexão.",
+      "Salvar o histórico de mensagens enviadas em cada sala no banco SQLite.",
+      "Enviar o histórico recente ao usuário assim que ele entra na sala."
+    ],
+    "requirements": [
+      "Conexões WebSocket estáveis com tratamento de reconexão.",
+      "Isolamento correto de mensagens por sala.",
+      "Persistência garantida do histórico."
+    ],
+    "deliverables": [
+      "Código-fonte completo no GitHub.",
+      "Cliente de teste simples em HTML/JS ou documentação de eventos."
+    ],
+    "evaluationCriteria": [
+      "Domínio do protocolo WebSocket e eventos bidirecionais.",
+      "Gestão de salas e escopo de broadcast.",
+      "Qualidade do código TypeScript."
+    ],
+    "extraChallenge": "Adicionar indicador de 'usuário digitando...' (typing indicator) em tempo real.",
+    "references": [
+      "Socket.io Documentation",
+      "Real-Time Web Architecture Guide"
+    ],
+    "competencies": [
+      "api_error_handling",
+      "relational_modeling"
+    ]
+  }
+]
