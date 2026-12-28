@@ -101,7 +101,9 @@ A plataforma utiliza o Google Apps Script como camada de processamento das infor
 - **Integridade das submissões:** geração de identificadores únicos e utilização de bloqueio de concorrência durante a gravação dos registros.
 - **Organização dos registros:** armazenamento das submissões no Google Sheets, permitindo acompanhar status, avaliações e feedbacks.
 
----
+ Acessse a plataforma: https://focus-comunidade-dzls.onrender.com/
+
+ ---
 <p align="center">
   © 2026 Gisele Alencar
 </p>
